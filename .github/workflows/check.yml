@@ -1,0 +1,30 @@
+name: check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Frontmatter
+        run: |
+          head -1 skills/ui-taste/SKILL.md | grep -q '^---$'
+          grep -q '^name: ui-taste$' skills/ui-taste/SKILL.md
+          grep -q '^description: ' skills/ui-taste/SKILL.md
+      - name: Scripts
+        run: |
+          bash -n install.sh
+          bash -n skills/ui-taste/scripts/fetch-sources.sh
+          node --check skills/ui-taste/scripts/detect-stack.mjs
+          node --check skills/ui-taste/scripts/setup-registries.mjs
+      - name: Internal links
+        run: |
+          fail=0
+          for f in $(git ls-files '*.md'); do
+            d=$(dirname "$f")
+            for l in $(grep -oE '\]\([^)#]+\.md[^)]*\)' "$f" | sed -E 's/^\]\(([^)#]+).*/\1/' | grep -v '^http'); do
+              [ -e "$d/$l" ] || { echo "broken: $f -> $l"; fail=1; }
+            done
+          done
+          exit $fail

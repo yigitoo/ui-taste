@@ -1,0 +1,25 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate skill
+        run: |
+          head -1 skills/ui-taste/SKILL.md | grep -q '^---$'
+          grep -q '^name: ui-taste$' skills/ui-taste/SKILL.md
+          node skills/ui-taste/scripts/detect-stack.mjs . --json > /dev/null || true
+          bash -n skills/ui-taste/scripts/fetch-sources.sh
+          bash -n install.sh
+      - name: Package
+        run: cd skills && zip -r ../ui-taste.skill ui-taste
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ui-taste.skill
+          generate_release_notes: true
