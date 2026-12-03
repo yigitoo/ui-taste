@@ -2,6 +2,8 @@ name: release
 on:
   push:
     tags: ["v*"]
+  release:
+    types: [published]
 permissions:
   contents: write
 jobs:
@@ -18,8 +20,8 @@ jobs:
           bash -n install.sh
       - name: Package
         run: cd skills && zip -r ../ui-taste.skill ui-taste
-      - name: Release
+      - name: Attach to release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ github.event.release.tag_name || github.ref_name }}
           files: ui-taste.skill
-          generate_release_notes: true
