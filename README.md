@@ -55,12 +55,13 @@ node ~/.claude/skills/ui-taste/scripts/slop-scan.mjs src            # report
 node ~/.claude/skills/ui-taste/scripts/slop-scan.mjs src --strict   # CI gate
 ```
 
-```jsonc
-// .slopscanrc.json (optional) - brand exceptions and limits
+`.slopscanrc.json` (optional, plain JSON - brand exceptions and limits):
+
+```json
 {
   "threshold": 10,
-  "allowHues": ["purple"],          // your brand really is purple
-  "allowWords": ["streamline"],     // it is the product's name
+  "allowHues": ["purple"],
+  "allowWords": ["streamline"],
   "ignore": ["**/legacy/**"],
   "disable": ["generic-cta"],
   "limits": { "backdropBlur": 2, "accentHues": 2 }
