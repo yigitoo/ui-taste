@@ -59,4 +59,5 @@ echo "ui-taste: installed to $TARGET"
 echo
 echo "  Try it:  \"use ui-taste to review this page\""
 echo "  Stack:   node \"$TARGET/scripts/detect-stack.mjs\""
+echo "  Slop:    node \"$TARGET/scripts/slop-scan.mjs\" src"
 echo

@@ -24,7 +24,7 @@ You:    "Build a landing page for my SaaS and make it feel premium."
 Agent without ui-taste:  purple gradient · glassmorphism · 6 animated effects · emoji bullets · fake logos
 Agent with ui-taste:     reads your stack → plans one hero effect → shadcn sections → real copy slots
                          → Magic UI marquee for social proof → Motion Primitives headline reveal
-                         → reduced-motion safe → reviewed against a 40-point checklist
+                         → reduced-motion safe → slop-scan + scored screenshot critique → 40-point checklist
 ```
 
 ## ✨ What it does
@@ -39,6 +39,33 @@ AI agents can write UI code. What they lack is **judgment**: which library, how 
 - ♿ **Accessibility & performance by default**: reduced motion, focus, keyboard, GPU-only properties, lazy-loaded heavy effects, RSC boundaries.
 - ⚖️ **Licensing aware**: flags Commons-Clause components before they end up in a template you sell.
 - 📚 **Current, verified facts** (Dec 2026): shadcn's Base UI default, Motion v14, GSAP's all-free plugins, Vaul's unmaintained status, Origin UI → coss.
+
+## 🛡️ New in v1.1: professional means never AI slop
+
+Ask for a "professional" interface and ui-taste now treats generic output as a bug, not a style.
+
+- 🧱 **Direction before pixels** - the agent picks one of 4 named directions (**Tool / Utility**, **Editorial**, **Warm Consumer**, **Technical / Dev**), writes a 5-line design brief with real products as the quality bar, and sets tokens before writing a single component. [design-system.md](skills/ui-taste/references/design-system.md)
+- 📐 **A real design system, not vibes** - type scale by ratio, spacing ladder, OKLCH neutral ramp + one accent + states, WCAG 2.2 AA contrast targets, radius/shadow/border language, density modes, icon rules, dark-mode rules and a Tailwind v4 `@theme` example.
+- 🚫 **Anti-slop catalog** - 30+ tells across visuals, copy and layout (purple gradients, gradient text, glass, glow, `rounded-2xl` everything, emoji icons, sparkles, the template landing page, fake proof, "Unlock / Seamless / Supercharge", Title Case, centered body text...), each with *why it reads as slop* and *what a senior designer does instead*. [anti-slop.md](skills/ui-taste/references/anti-slop.md)
+- 🔎 **`slop-scan.mjs`** - a zero-dependency scanner for `tsx/jsx/html/css/vue/svelte/astro/md` that flags the greppable tells with `file:line`, a fix, and a score. `--json`, `--strict` (exit 1 above threshold, for CI), `.slopscanrc.json` allowlists for brand exceptions, inline `slop-scan-ignore`.
+- 📸 **Mandatory scored self-critique** - Playwright screenshots (desktop/mobile, light/dark), then a 1-5 score on hierarchy, typography, spacing rhythm, color restraint, motion purpose, copy specificity, accessibility and polish. **Anything below 4 gets fixed before the agent may say "done".**
+
+```bash
+node ~/.claude/skills/ui-taste/scripts/slop-scan.mjs src            # report
+node ~/.claude/skills/ui-taste/scripts/slop-scan.mjs src --strict   # CI gate
+```
+
+```jsonc
+// .slopscanrc.json (optional) - brand exceptions and limits
+{
+  "threshold": 10,
+  "allowHues": ["purple"],          // your brand really is purple
+  "allowWords": ["streamline"],     // it is the product's name
+  "ignore": ["**/legacy/**"],
+  "disable": ["generic-cta"],
+  "limits": { "backdropBlur": 2, "accentHues": 2 }
+}
+```
 
 ## 🚀 Install
 
@@ -94,7 +121,8 @@ ui-taste does **not** bundle or redistribute any of these libraries' code. It te
 ```mermaid
 flowchart TD
     A[UI request] --> B[Read the project<br/>detect-stack.mjs]
-    B --> C{Which register?<br/>tool · product · editorial · marketing · expressive}
+    B --> DIR[Direction before pixels<br/>pick A-D · 5-line brief · tokens]
+    DIR --> C{Which register?<br/>tool · product · editorial · marketing · expressive}
     C --> D[Plan: components per layer<br/>+ motion budget per element<br/>+ at most ONE hero effect]
     D --> E{Lowest layer that solves it}
     E -->|L0| F[CSS / View Transitions]
@@ -103,7 +131,8 @@ flowchart TD
     E -->|L4| I[AutoAnimate < Motion < GSAP]
     E -->|L5| J[Animate UI · Motion Primitives<br/>Magic UI · React Bits]
     F & G & H & I & J --> K[Polish: spacing → type → states → motion]
-    K --> L[Review checklist<br/>a11y · reduced motion · perf · licensing]
+    K --> S[Self-critique<br/>slop-scan + screenshots + 1-5 rubric<br/>anything below 4 gets fixed]
+    S --> L[Review checklist<br/>a11y · reduced motion · perf · licensing]
 ```
 
 **The motion gate** - how often a user sees something decides how much it may move:
@@ -114,7 +143,7 @@ flowchart TD
 | Occasional | dialogs, sheets, toasts, accordions | 200-300 ms, low-bounce spring |
 | Rare | hero, onboarding, success | 300-800 ms, staggers, personality |
 
-**The anti-slop list** - things the skill refuses to ship: purple-blue gradient + glass + emoji hero · everything fading up on scroll · 3+ "wow" effects per viewport · `hover:scale-105` on every card · hand-rolled modals without focus management · WebGL behind forms · fake logos and testimonials.
+**The anti-slop list** - things the skill refuses to ship: purple-blue gradient + glass + emoji hero · everything fading up on scroll · 3+ "wow" effects per viewport · `hover:scale-105` on every card · hand-rolled modals without focus management · WebGL behind forms · fake logos and testimonials · "Unlock / Seamless / Supercharge" copy. Full catalog: [anti-slop.md](skills/ui-taste/references/anti-slop.md).
 
 ## 🗂️ What's inside
 
@@ -122,16 +151,19 @@ flowchart TD
 skills/ui-taste/
 ├── SKILL.md                     # the orchestrator: directives, layers, routing, gate, workflow
 ├── references/
-│   ├── decision-matrix.md       # need → tool, mixing rules, tie-breakers
+│   ├── design-system.md         # tokens before pixels + 4 named directions with presets
+│   ├── anti-slop.md             # tell → why → fix catalog (visual, copy, layout)
+│   ├── decision-matrix.md       # direction, need → tool, mixing rules, tie-breakers
 │   ├── taste.md                 # registers, spacing, type, color, depth, states, content
 │   ├── motion-principles.md     # durations, easing, springs, stagger, perf, a11y
 │   ├── stack-setup.md           # installs, registries, RSC boundaries, root providers
 │   ├── recipes.md               # 15 section blueprints (hero, pricing, dashboard, ⌘K, chat…)
-│   ├── review-checklist.md      # the ship/no-ship rubric
+│   ├── review-checklist.md      # the ship/no-ship rubric + scored screenshot critique
 │   ├── licensing.md             # MIT vs Commons Clause vs GSAP standard license
 │   └── libraries/               # 13 deep-dive files, one per library
 └── scripts/
     ├── detect-stack.mjs         # read-only stack report (human or --json)
+    ├── slop-scan.mjs            # read-only AI-slop scanner (human, --json, --strict)
     ├── setup-registries.mjs     # merge curated registries into components.json
     └── fetch-sources.sh         # shallow-clone all 13 repos for grep-level verification
 ```
@@ -146,6 +178,9 @@ node ~/.claude/skills/ui-taste/scripts/detect-stack.mjs
 
 # Add @magicui, @motion-primitives, @react-bits, @animate-ui, @coss to components.json
 node ~/.claude/skills/ui-taste/scripts/setup-registries.mjs --dry-run
+
+# Scan for AI-slop tells (gradients, glass, glow, emoji, hype copy, radius/accent overuse)
+node ~/.claude/skills/ui-taste/scripts/slop-scan.mjs src --strict
 
 # Grab the real source of all 13 libraries for the agent to grep
 bash ~/.claude/skills/ui-taste/scripts/fetch-sources.sh
@@ -177,6 +212,8 @@ Several libraries now ship their own agent skills (shadcn, Magic UI, Animate UI,
 ## 🙏 Credits
 
 Built on the shoulders of the people who made these libraries: Matt Perry (Motion), the GreenSock team & Webflow (GSAP), FormKit (AutoAnimate), shadcn (shadcn/ui), WorkOS & the Radix / Base UI teams, Cal.com & Origin UI (coss), Skyleen / imskyleen (Animate UI), Julien Thibeaut (Motion Primitives), Dillion Verma & the Magic UI team, David Haz (React Bits), Emil Kowalski (Sonner, Vaul) and Paco Coursey (cmdk). Motion principles are informed by Emil Kowalski's writing on animation and by the official skills these projects publish.
+
+Parts of the anti-slop catalog, the scored design critique and the idea of a pattern-based slop scan were inspired by [gstack](https://github.com/garrytan/gstack) by Garry Tan (MIT) - its design, design-review, design-consultation and plan-design-review skills. The ideas are adapted and rewritten in ui-taste's own words; no gstack code is included. See [NOTICE.md](NOTICE.md).
 
 ## 📄 License
 
