@@ -162,6 +162,11 @@ The rule behind all of them: **if you cannot say why this element looks the way 
 - **Why slop**: the model narrates what the reader can already see.
 - **Instead**: delete it. Keep text that changes what the user does (`product-ui.md` section 2).
 
+### 2.8b Notes from the maker
+- **Tell**: "App images contain sample data", "This is a demo", "Prototype: nothing is saved", "Made with ...", "Images are illustrative" on the page itself.
+- **Why slop**: it answers the builder's worry, not the visitor's question. No one can act on it.
+- **Instead**: tell the person you work for, in your report. On the page keep only text a visitor would miss, plus notices the law or the client requires.
+
 ### 2.9 Joined fragments
 - **Tell**: `Design · Build · Ship`, `v2 | Beta | 2026`, `Lisbon — 14:23`.
 - **Why slop**: a separator is used where a layout decision was needed.

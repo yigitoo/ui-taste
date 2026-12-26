@@ -58,7 +58,7 @@ A landing page without images is unfinished. In order:
 3. Licensed photography, or `https://picsum.photos/seed/<describes-the-section>/<w>/<h>` as an obvious stand-in.
 4. A labelled empty slot (`Photo needed: pan on a gas hob, 1600x1200`), and list the needed images in your report.
 
-Show software with a real screenshot or a real working component. Rectangles arranged to look like a dashboard are not a screenshot. Do not draw products as SVG; use level 3 or 4.
+Show software with a real screenshot or a real working component. Rectangles arranged to look like a dashboard are not a screenshot. Do not draw physical products as flat SVG icons; use level 3 or 4.
 
 ### When no photos exist yet
 
@@ -66,7 +66,8 @@ The page must still look finished and specific. Grey boxes on a pale page are no
 
 - Let type and color carry it. Fill the hero with one committed color field from the product's material, and set the name, the price or the one decisive fact at display scale (96 px and up at desktop) as the visual.
 - Use one photo slot, two at most. A slot fills its place in the composition in the page's own dark or accent tone, with a small label, so the layout already reads as if the photo were there.
-- Turn real facts into the visual: a circle with its real measurement marked, a weight compared with something familiar, a simple cross-section. A plain geometric diagram that measures something is fine; a drawing that imitates the product is not.
+- Search the product's repo, prototype and app store page first; usable photos and screens are often there (`craft.md` section 1). The product as a live component comes next.
+- If nothing real exists, ask for it. A flat shape, a lone number or a shader scene does not replace material.
 - Collect other missing facts in your report. Show a placeholder on the page only where a visitor would otherwise be misled.
 
 Captions sit under the image and say something useful. Do not put tags or invented photo credits on images.
@@ -88,7 +89,7 @@ Logo walls: real SVG marks (Simple Icons, or the client's files), logo only, bot
 
 Use the cream palette only when the brand already owns it. Use a serif only when the brand has one or the product is a publication, and name why that face fits. Emphasize a headline word with weight or italic of the same family, never a second family. Italics with descenders need `line-height: 1.1` or more.
 
-### What to do instead of the reflex
+### What to do instead of the reflex (see also `craft.md`)
 
 Removing tells leaves a clean, forgettable page. Premium comes from commitment. Decide these four before writing CSS, and put them in the brief:
 

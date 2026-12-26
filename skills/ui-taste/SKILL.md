@@ -17,7 +17,7 @@ This skill is an orchestrator. It decides **what** to use and **how much**; the 
 4. **Every animation needs a one-word reason**: feedback, spatial, state, continuity, or delight. No reason - no animation.
 5. **The user's system is the source of truth.** Their tokens, components, fonts and conventions beat this skill's defaults.
 6. **Never ship slop.** A "professional" interface is one where every visible choice traces back to the product or the user. Direction before pixels, critique before "done" (section 6).
-7. **Subtract before you decorate.** When a screen feels weak, remove text, borders, badges and colors first. Most of the gain is there. Then make sure one strong visual anchor remains: simple is the goal, bland is a failure.
+7. **Subtract, then commit.** When a screen feels weak, first remove text, borders, badges and colors. Then commit to one idea found in the brand's own material. Clean but empty is a failure, and so is a showpiece (`references/craft.md`).
 
 ## 1. Read the request, then the project
 
@@ -30,6 +30,8 @@ Name the surface first. Marketing rules make apps slow and noisy; app rules make
 | **Marketing**: landing, portfolio, launch, pricing, about | Reads once, decides in seconds | `references/marketing.md` |
 | **Product**: dashboard, list, form, settings, editor | Comes back often, is mid-task | `references/product-ui.md` |
 | **Existing UI** of either kind that you restyle | Already knows it | `references/redesign.md` as well |
+
+For anything new, also load `references/craft.md` and do its first step: collect the user's own best work, the product's real photos and screens, and a few references before designing.
 
 Infer the audience, tone and constraints from the words, links, screenshots and brand assets given. If two readings would produce clearly different designs, ask one question. Otherwise state your reading in the brief and go.
 
@@ -113,6 +115,7 @@ Read `references/taste.md` for the full guide and `references/design-system.md` 
 - **Semantic tokens only** (`bg-background`, `text-muted-foreground`, `bg-primary`). No raw `bg-blue-500`, no hand-written `dark:` color overrides.
 - **Two typefaces max; 4-5 sizes in an app, up to 7 on a marketing page.** Tight tracking on large headings, generous line-height on body, `tabular-nums` on numbers.
 - **Restraint with gradients, glows, glassmorphism.** If you add one, remove another.
+- **Every line on the page is for the visitor.** Caveats, sample-data notes and open questions go in your report, never in the interface.
 - **Say it once, plainly.** No sublabels that explain the obvious, no kickers above headings, no fact shown twice, no em dashes or `a · b · c` strings in visible copy.
 - **Real content.** No "Lorem ipsum", fake testimonials, invented logos or invented numbers. List missing facts and photos in your report; show a labelled slot for a photo, or where a visitor would otherwise be misled.
 - **States are design.** Design empty, loading (Skeleton), error, disabled and success states - not just the happy path.
@@ -129,6 +132,8 @@ Read `references/taste.md` for the full guide and `references/design-system.md` 
      Direction:        A-D (or existing system) + the one-sentence reason
      Quality bar:      2-3 real products at the level to match (e.g. Linear, Stripe docs)
      Anchor:           the one element people would remember, and where it sits (marketing)
+     Material:         the real photos, screens and earlier work you found, and what is missing
+     Idea:             the one thing already in the brand that will carry the page (references/craft.md)
      Signature:        the one thing this surface does better than average (and the one hero effect, if any)
      First idea:       the look you would reach for by reflex, and what you take from the product instead
      Avoid:            the 3 slop tells this kind of page most tempts (references/anti-slop.md)
@@ -152,6 +157,7 @@ You may not say "done" on visual work without this pass.
 | Dimension | 5 looks like |
 |---|---|
 | Hierarchy | One obvious primary thing; order readable at 25% zoom and in grayscale |
+| Idea and material | One idea that comes from the brand; real photos and screens; holds up beside the user's own best work |
 | Character | One anchor worth remembering; the page could not belong to another product (apps: the task is the anchor) |
 | Typography | Scale from tokens, 2 families max, tight display tracking, 45-75ch measure |
 | Spacing rhythm | Scale values only; inside-group < between-group < between-section |
@@ -161,7 +167,8 @@ You may not say "done" on visual work without this pass.
 | Accessibility | Keyboard, focus visible, labels, 44 px targets, contrast |
 | Polish & states | Hover/focus/active/disabled/loading/empty/error designed; edges aligned; no default-shadcn look |
 
-4. **Rule: any score below 4 must be fixed, then re-screenshot and re-score.** Report the final table (score + one-line evidence each) with the result; if the user wants a short answer, give the lowest score and what is unverified. Do not round up; "4 because it is fine" is a 3.
+4. **Answer the five art-director questions** in `references/craft.md` section 7, then redo the weakest view.
+5. **Rule: any score below 4 must be fixed, then re-screenshot and re-score.** Report the final table (score + one-line evidence each) with the result; if the user wants a short answer, give the lowest score and what is unverified. Do not round up; "4 because it is fine" is a 3.
 
 Rationalizations to reject: "the user only asked for a quick page" (quick does not mean generic), "it matches the template" (the template is the slop), "I'll leave polish for later" (states and spacing are the work), "the gradient makes it pop" (pick one accent).
 
@@ -230,6 +237,7 @@ ui-taste decides direction, library and motion budget; these optional companion 
 
 | File | Load when |
 |---|---|
+| `references/craft.md` | Every new page or screen, and whenever the result is called too simple or slop: gathering material, finding the idea, restraint, critique |
 | `references/marketing.md` | Any landing page, portfolio, launch or pricing page: dials, sections, hero, images, proof |
 | `references/product-ui.md` | Any app screen: task line, less text, less UI, behavior, tables |
 | `references/redesign.md` | Restyling something that exists: mode, audit, order of change, what needs approval |
