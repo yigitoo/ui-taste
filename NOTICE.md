@@ -29,4 +29,6 @@ These are adapted, in condensed and rewritten form, under the MIT License. The p
 The "rationalizations to reject" style in `SKILL.md` follows the skill-writing approach of the superpowers skill collection (Jesse Vincent, MIT).
 
 ### Archivo
-The README artwork and `examples/comparison/landing-v1.2.html` use Archivo, Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo), under the [SIL Open Font License 1.1](https://openfontlicense.org).
+The Leash name, logo, photos and screens in `assets/leash.webp` and `assets/leash-phone.jpg` belong to Leash and are not covered by the MIT license.
+
+The README artwork uses Archivo, Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo), under the [SIL Open Font License 1.1](https://openfontlicense.org).

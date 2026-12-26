@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
-- New illustrated README with real before-and-after pages, `docs/COMPARISON.md` and the sample HTML in `examples/comparison/`.
+## v1.3.0 - 2026-12-27
+- New `references/craft.md`: gather real material first, find one idea inside the brand, keep the rest quiet, design the phone at full scale, and critique beside the user's own best work.
+- `SKILL.md`: the brief gains Material and Idea lines, the critique rubric gains an Idea and material row, and every line on the page has to be for the visitor.
+- `anti-slop.md`: notes from the maker ("sample data", "this is a demo") count as a tell.
+- Marketing guidance no longer accepts a flat shape, a lone number or a shader scene in place of real material.
+- Illustrated README with a real page made with the skill. The v1.1 and v1.2 comparison pages were removed because neither showed the level the skill aims for.
 
 ## v1.2.0 - 2026-12-26
 - **The surface decides the rules**: new `references/marketing.md`, `references/product-ui.md`, `references/redesign.md` and `references/scroll-patterns.md`; `SKILL.md` picks between them first.

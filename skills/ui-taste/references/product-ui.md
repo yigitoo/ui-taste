@@ -7,6 +7,7 @@ Dashboards, lists, tables, forms, settings, editors, admin. The user is mid-task
 Write one line before designing: `On this screen, [user] decides or does [X], using [facts Y].`
 
 - Everything in Y is visible without a click. Everything else is behind a detail view, or gone.
+- Make the main object something the user can act on directly: drag the block, move the date, and let the answer change as they do.
 - Start inside the work. No welcome banner, no greeting, no explanation of the page above the page.
 - One dominant element per view and one filled primary button.
 - The main content is above the fold on a 14-inch laptop (about 1440x800 usable).

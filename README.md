@@ -14,7 +14,8 @@
 
 <p align="center">
   <a href="#install">Install</a> &nbsp;&nbsp;
-  <a href="#before-and-after">Before and after</a> &nbsp;&nbsp;
+  <a href="#made-with-it">Made with it</a> &nbsp;&nbsp;
+  <a href="#what-it-asks-for">What it asks for</a> &nbsp;&nbsp;
   <a href="#how-it-works">How it works</a> &nbsp;&nbsp;
   <a href="#the-scanner">Scanner</a> &nbsp;&nbsp;
   <a href="#the-13-libraries">Libraries</a> &nbsp;&nbsp;
@@ -27,52 +28,34 @@ npx skills add yigitoo/ui-taste
 
 Works with Claude Code, Cursor, Codex and any agent that reads `SKILL.md`. Then ask for UI the way you normally would.
 
-## Before and after
+## Made with it
 
-Each pair is the same brief given to the same model, with only the skill version changed. These are the real outputs, with the briefs shortened here. You can [open the HTML](examples/comparison) or read [the full comparison](docs/COMPARISON.md), including what still went wrong.
+![The landing page for Leash while scrolling: a red leash leaves the dog's photo, runs down the page and ends by writing the Leash logo](assets/leash.webp)
 
-### A landing page
+The landing page for Leash, a dog-walking app, built with ui-taste over several rounds of feedback. The red leash was already in the brand's photos, the app draws every walk as a red line, and the logo is a looped leash. So the leash leaves the first photo, follows the scroll and ends by writing the logo.
 
-> "Landing page for a small company that makes a cast-iron pan. We want people to order. Should feel premium."
+![Four phone screens of the same page](assets/leash-phone.jpg)
 
-![Landing page made with v1.1 beside the one made with v1.2](assets/landing.png)
+On a phone the headline fills the width, photos fill the screen and the loop crosses it edge to edge.
 
-| | v1.1 did this | v1.2 does this instead |
-|:-:|---|---|
-| **1** | Cream page with a brick-red button, the usual answer to "premium" | Takes near-black and ember from cast iron and heat |
-| **2** | Serif headline because it felt upmarket | One wide sans with a voice, used at a real jump in scale |
-| **3** | Drew the product, then apologized in a caption | Turned a true fact, 26 cm, into the visual |
-| **4** | A line under every spec | One giant number, then a short explanation |
+## What it asks for
 
-### An app screen
+Removing the usual AI clichés only gets you to clean. ui-taste also tells the agent how to make something worth looking at.
 
-> "Invoices screen for a small-business accounting app. The owner opens it to see who hasn't paid and chase them."
+- **Real material first.** It looks at the work you already like and at your product's own photos, screens and copy before it designs. If nothing real exists, it asks.
+- **One idea from the brand.** It finds something the product already owns and gives it a job on the page. Everything around it stays quiet.
+- **Neither empty nor a showpiece.** A flat page with a big headline fails, and so does a shader that has nothing to do with the product.
+- **A phone version with its own design.** Not the desktop page stacked in a column.
+- **Every line is for the visitor.** Caveats and notes go in the agent's report, never on the page.
 
-![Invoices screen made with v1.1 beside the one made with v1.2](assets/invoices.png)
-
-| | v1.1 did this | v1.2 does this instead |
-|:-:|---|---|
-| **1** | Five summary tiles before the work starts | One total, then the list |
-| **2** | A badge on all 10 visible rows | A badge on the 5 overdue rows out of 14 |
-| **3** | Facts joined with dots: `INV-1042 · Storefront signage` | The invoice number alone |
-| **4** | The same total shown twice | Shown once |
-
-### On a phone
-
-![Both pages at 375 pixels wide, v1.1 beside v1.2](assets/phones.png)
-
-### Clean was not enough
-
-![Three versions of the landing page: before, first attempt, shipped](assets/iteration.png)
-
-The first draft of v1.2 removed every cliché and produced the grey page in the middle. So the skill now asks for something positive as well: one anchor people would remember, a tone, a jump in scale and a voice.
+The method is in [craft.md](skills/ui-taste/references/craft.md).
 
 ## How it works
 
 ![Five steps: name the surface, pick a direction, build low, delete, look at it](assets/flow.png)
 
 1. **Name the surface.** [Marketing](skills/ui-taste/references/marketing.md), [product](skills/ui-taste/references/product-ui.md) and [redesign](skills/ui-taste/references/redesign.md) work load different rules, because a landing page and an invoice list fail in opposite ways.
-2. **Pick a direction.** The agent writes a short brief and sets [tokens](skills/ui-taste/references/design-system.md) before any component.
+2. **Pick a direction.** The agent gathers your real material, writes a short brief and sets [tokens](skills/ui-taste/references/design-system.md) before any component.
 3. **Build low.** It uses the simplest layer that solves the problem, from plain CSS up to WebGL, on the libraries your project already has.
 4. **Delete.** Text, borders, badges and effects that nobody would miss come out.
 5. **Look at it.** It scans the code, takes screenshots and scores them. Anything under 4 out of 5 gets fixed before the agent says it is done.
@@ -96,7 +79,7 @@ $ node ~/.claude/skills/ui-taste/scripts/slop-scan.mjs src
     fix: Name the result: "Create invoice", "Send reminder".
 ```
 
-*Shortened example.* Add `--strict` to fail a CI build, or `--json` to parse the result. A clean scan does not mean a good design: both v1.1 pages above pass the threshold. The [catalog of 44 tells](skills/ui-taste/references/anti-slop.md) explains why each one reads as generic and what to do instead.
+*Shortened example.* Add `--strict` to fail a CI build, or `--json` to parse the result. A clean scan does not mean a good design, so the agent still has to look at the page. The [catalog of 45 tells](skills/ui-taste/references/anti-slop.md) explains why each one reads as generic and what to do instead.
 
 <details>
 <summary>Allow your brand's exceptions with <code>.slopscanrc.json</code></summary>
@@ -163,6 +146,7 @@ Some have licenses that matter if you sell templates. See [licensing.md](skills/
 skills/ui-taste/
 ├── SKILL.md                     # the entry point: priorities, routing, workflow
 ├── references/                  # loaded only when a task needs them
+│   ├── craft.md                 # material, idea, restraint, phone, critique
 │   ├── marketing.md             # landing pages and portfolios
 │   ├── product-ui.md            # app screens
 │   ├── redesign.md              # changing something that exists

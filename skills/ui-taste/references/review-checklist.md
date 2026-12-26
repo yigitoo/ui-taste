@@ -29,6 +29,12 @@ Run before declaring UI work done, and use it as the rubric when asked to review
 ## Existing UI (skip for new work)
 - [ ] Mode chosen, audit reported, nothing in `redesign.md` section 4 changed without approval.
 
+## Craft
+- [ ] Every visible sentence read once: a visitor would miss it if it were gone. No notes from the maker.
+- [ ] The user's own best work and the product's real material were collected first.
+- [ ] One idea from the brand, said in one sentence without naming a technique.
+- [ ] Checked at 375, 820, 1440 and 1920 px; the weakest view was redone.
+
 ## Structure & system
 - [ ] Uses existing project components/tokens; no duplicate Button/Dialog implementations.
 - [ ] One primitive library (Base UI *or* Radix *or* React Aria); one general motion engine per surface.
@@ -94,6 +100,7 @@ If the project toggles dark mode with a class instead of `prefers-color-scheme`,
 | Dimension | 1-2 (fix) | 3 (fix) | 4 (ship) | 5 |
 |---|---|---|---|---|
 | Hierarchy | Everything equal weight | Primary exists but competes | One clear primary; order readable at 25% zoom | Also reads in grayscale and blurred |
+| Idea and material | Invented brand, effects or empty shapes | Real material, no idea | One brand idea, real photos and screens, calm around it | Stands beside the user's own best work |
 | Character | Swap the logo and nothing is wrong | Clean but forgettable | One committed anchor from the product | Memorable at 25% zoom |
 | Typography | Ad-hoc sizes, 3+ families | Scale mostly followed | Token scale, 2 families max, display tracking, 45-75ch | Distinct voice that fits the direction |
 | Spacing rhythm | Arbitrary or uniform gaps | Scale used, grouping weak | Scale only; group < between-group < section | Rhythm consistent across every section |
