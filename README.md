@@ -40,13 +40,19 @@ AI agents can write UI code. What they lack is **judgment**: which library, how 
 - ⚖️ **Licensing aware**: flags Commons-Clause components before they end up in a template you sell.
 - 📚 **Current, verified facts** (Dec 2026): shadcn's Base UI default, Motion v14, GSAP's all-free plugins, Vaul's unmaintained status, Origin UI → coss.
 
-## 🛡️ New in v1.1: professional means never AI slop
+## 🧭 New in v1.2: the surface decides the rules
+
+- **Marketing, product and redesign work now follow different rules.** [marketing.md](skills/ui-taste/references/marketing.md) covers hero, sections, imagery and what to do when no photos exist. [product-ui.md](skills/ui-taste/references/product-ui.md) is about subtraction: less text, fewer badges, behavior that stays put. [redesign.md](skills/ui-taste/references/redesign.md) audits first and lists what needs approval.
+- **Clean is not enough.** Marketing pages must commit to one memorable anchor, a tone, a jump in scale and a voice.
+- **13 new `slop-scan` rules**, including the cream-and-brass "premium" look, kickers, decorative numbering, scroll cues, vague buttons and scroll listeners.
+
+## 🛡️ Since v1.1: professional means never AI slop
 
 Ask for a "professional" interface and ui-taste now treats generic output as a bug, not a style.
 
-- 🧱 **Direction before pixels** - the agent picks one of 4 named directions (**Tool / Utility**, **Editorial**, **Warm Consumer**, **Technical / Dev**), writes a 5-line design brief with real products as the quality bar, and sets tokens before writing a single component. [design-system.md](skills/ui-taste/references/design-system.md)
+- 🧱 **Direction before pixels** - the agent picks one of 4 named directions (**Tool / Utility**, **Editorial**, **Warm Consumer**, **Technical / Dev**), writes a short design brief with real products as the quality bar, and sets tokens before writing a single component. [design-system.md](skills/ui-taste/references/design-system.md)
 - 📐 **A real design system, not vibes** - type scale by ratio, spacing ladder, OKLCH neutral ramp + one accent + states, WCAG 2.2 AA contrast targets, radius/shadow/border language, density modes, icon rules, dark-mode rules and a Tailwind v4 `@theme` example.
-- 🚫 **Anti-slop catalog** - 30+ tells across visuals, copy and layout (purple gradients, gradient text, glass, glow, `rounded-2xl` everything, emoji icons, sparkles, the template landing page, fake proof, "Unlock / Seamless / Supercharge", Title Case, centered body text...), each with *why it reads as slop* and *what a senior designer does instead*. [anti-slop.md](skills/ui-taste/references/anti-slop.md)
+- 🚫 **Anti-slop catalog** - 40+ tells across visuals, copy and layout (purple gradients, gradient text, glass, glow, `rounded-2xl` everything, emoji icons, sparkles, the template landing page, fake proof, "Unlock / Seamless / Supercharge", Title Case, centered body text...), each with *why it reads as slop* and *what a senior designer does instead*. [anti-slop.md](skills/ui-taste/references/anti-slop.md)
 - 🔎 **`slop-scan.mjs`** - a zero-dependency scanner for `tsx/jsx/html/css/vue/svelte/astro/md` that flags the greppable tells with `file:line`, a fix, and a score. `--json`, `--strict` (exit 1 above threshold, for CI), `.slopscanrc.json` allowlists for brand exceptions, inline `slop-scan-ignore`.
 - 📸 **Mandatory scored self-critique** - Playwright screenshots (desktop/mobile, light/dark), then a 1-5 score on hierarchy, typography, spacing rhythm, color restraint, motion purpose, copy specificity, accessibility and polish. **Anything below 4 gets fixed before the agent may say "done".**
 
@@ -152,6 +158,12 @@ flowchart TD
 skills/ui-taste/
 ├── SKILL.md                     # the orchestrator: directives, layers, routing, gate, workflow
 ├── references/
+│   ├── marketing.md             # landing pages, portfolios: dials, hero, imagery, proof
+│   ├── product-ui.md            # app screens: say less, show less, behavior, tables
+│   ├── redesign.md              # audit first, order of change, what needs approval
+│   ├── scroll-patterns.md       # sticky stack, horizontal pan, reveals
+│   ├── skill-flow.md            # optional companion skills for motion and polish
+│   ├── polish-cheatsheet.md     # one-line UI and performance fixes
 │   ├── design-system.md         # tokens before pixels + 4 named directions with presets
 │   ├── anti-slop.md             # tell → why → fix catalog (visual, copy, layout)
 │   ├── decision-matrix.md       # direction, need → tool, mixing rules, tie-breakers
@@ -215,6 +227,8 @@ Several libraries now ship their own agent skills (shadcn, Magic UI, Animate UI,
 Built on the shoulders of the people who made these libraries: Matt Perry (Motion), the GreenSock team & Webflow (GSAP), FormKit (AutoAnimate), shadcn (shadcn/ui), WorkOS & the Radix / Base UI teams, Cal.com & Origin UI (coss), Skyleen / imskyleen (Animate UI), Julien Thibeaut (Motion Primitives), Dillion Verma & the Magic UI team, David Haz (React Bits), Emil Kowalski (Sonner, Vaul) and Paco Coursey (cmdk). Motion principles are informed by Emil Kowalski's writing on animation and by the official skills these projects publish.
 
 Parts of the anti-slop catalog, the scored design critique and the idea of a pattern-based slop scan were inspired by [gstack](https://github.com/garrytan/gstack) by Garry Tan (MIT) - its design, design-review, design-consultation and plan-design-review skills. The ideas are adapted and rewritten in ui-taste's own words; no gstack code is included. See [NOTICE.md](NOTICE.md).
+
+Marketing and redesign guidance draws on [taste-skill](https://github.com/Leonxlnx/taste-skill) (Leonxlnx) and product UI guidance on [deslop-ui](https://github.com/gwevans/skills) (Grant Evans), both MIT. See [NOTICE.md](NOTICE.md).
 
 ## 📄 License
 

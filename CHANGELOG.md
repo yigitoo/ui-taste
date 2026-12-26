@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.2.0 - 2026-12-26
+- **The surface decides the rules**: new `references/marketing.md`, `references/product-ui.md`, `references/redesign.md` and `references/scroll-patterns.md`; `SKILL.md` picks between them first.
+- Marketing briefs name an anchor, tone, scale jump and voice; the critique rubric gains a Character row. Guidance for pages that have no photos yet.
+- `anti-slop.md`: 13 more tells, including the cream-and-brass "premium" page, fake product shots, interface-explaining text and one intent with several labels.
+- `slop-scan.mjs`: 13 new rules (`eyebrow`, `left-border`, `pulse`, `separator`, `marquee`, `em-dash`, `reflex-serif`, `cream-premium`, `section-number`, `scroll-cue`, `scroll-listener`, `viewport-height`, `vague-button`) with fixtures. Existing `--strict` runs may report more.
+- Fixed: the Editorial direction no longer recommends cream paper, a serif and deep red; conflicting type-size, touch-target, dark-mode and icon-set rules now agree.
+- `decision-matrix.md`: when to use an official design system. New `skill-flow.md` and `polish-cheatsheet.md`; expanded Sonner guide.
+- Commands are written for bun; `detect-stack.mjs` detects npm lockfiles and falls back to bun.
+
 ## v1.1.0 - 2026-12-04
 - **Never AI slop**: a "professional" request now goes through direction -> brief -> tokens -> build -> scored critique.
 - New `references/design-system.md`: type scale by ratio (sizes, line heights, tracking, measure), spacing ladder, OKLCH neutral ramp + one accent + states, WCAG 2.2 AA contrast targets, radius/shadow/border strategies, density modes, iconography and dark-mode rules, Tailwind v4 `@theme` example, and 4 named directions with token presets (Tool / Utility, Editorial, Warm Consumer, Technical / Dev).

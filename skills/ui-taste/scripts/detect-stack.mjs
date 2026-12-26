@@ -41,13 +41,14 @@ const major = (v) => {
 }
 
 // Package manager
-let packageManager = "npm"
-let runner = "npx"
+let packageManager = "bun"
+let runner = "bunx --bun"
 const pmField = pkg.packageManager ? String(pkg.packageManager).split("@")[0] : null
 const lock = (f) => findUp(f, root)
 if (pmField === "pnpm" || lock("pnpm-lock.yaml")) { packageManager = "pnpm"; runner = "pnpm dlx" }
 else if (pmField === "bun" || lock("bun.lock") || lock("bun.lockb")) { packageManager = "bun"; runner = "bunx --bun" }
 else if (pmField === "yarn" || lock("yarn.lock")) { packageManager = "yarn"; runner = "yarn dlx" }
+else if (pmField === "npm" || lock("package-lock.json")) { packageManager = "npm"; runner = "npx" }
 
 // Framework
 let framework = "unknown"
@@ -127,7 +128,7 @@ const result = {
 // Recommendations
 const rec = (s) => result.recommendations.push(s)
 if (!cj) rec(`No components.json: run \`${runner} shadcn@latest init\` (Base UI default; -b radix to choose Radix).`)
-if (has("framer-motion") && !has("motion")) rec("framer-motion found: new code should import from `motion/react` (npm i motion).")
+if (has("framer-motion") && !has("motion")) rec("framer-motion found: new code should import from `motion/react` (package `motion`).")
 if (!has("motion") && !has("framer-motion") && !has("gsap")) rec("No motion engine: add `motion` for React UI animation when needed.")
 if (has("motion") && has("gsap")) rec("Both Motion and GSAP installed: keep GSAP isolated to scroll-storytelling sections; never animate one element with both.")
 if (has("gsap") && !has("@gsap/react")) rec("gsap without @gsap/react: add it and use useGSAP() for cleanup.")

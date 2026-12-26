@@ -8,7 +8,7 @@ Order of work: **pick a direction (section 9) -> write the brief -> set tokens -
 
 ## 1. Type scale
 
-Pick a **ratio**, a **base size**, and stop at 5-7 steps.
+Pick a **ratio** and a **base size**. Use 4-5 steps in an app, up to 7 on a marketing page.
 
 | Ratio | Name | Feels | Use for |
 |---|---|---|---|
@@ -31,7 +31,7 @@ Rules:
 - **Measure**: body text 45-75 characters per line, aim for ~65 (`max-w-prose` / `max-w-[65ch]`).
 - **Families**: one UI face; optionally one display face (serif or distinctive sans) and one mono for code and data. Never three expressive faces.
 - **Hierarchy by size + weight**, then color. A muted tone is the last tool, not the first.
-- Body text never below 14 px on product UI, 16 px on marketing and reading surfaces. Inputs at 16 px on mobile (prevents iOS zoom).
+- Running text never below 14 px on product UI, 16 px on marketing and reading surfaces. Compact UI labels and table cells may be 13 px, secondary labels 12 px. Inputs at 16 px on mobile (prevents iOS zoom).
 - `tabular-nums` on numbers in tables, prices, timers; `text-balance` on headings; `text-pretty` on paragraphs.
 
 ## 2. Spacing scale
@@ -84,11 +84,11 @@ Pick **one surface strategy** per product and write it down:
 | Comfortable (default) | 36-40 px | 14 px | 8-16 | Product apps, settings |
 | Spacious | 44-48 px | 16 px | 16-24 | Consumer, onboarding, marketing, touch-first |
 
-Touch targets stay >= 44x44 px on touch devices regardless of visual density (pad the hit area). If a product needs both, expose density as a token (`data-density="compact"`) rather than restyling components ad hoc.
+Touch targets stay >= 44x44 px on touch devices (`@media (pointer: coarse)`) regardless of visual density: pad the hit area. With a mouse, compact 28-36 px controls are fine. If a product needs both, expose density as a token (`data-density="compact"`) rather than restyling components ad hoc.
 
 ## 6. Iconography
 
-- **One set** (lucide by default with shadcn; or Phosphor, Tabler, Heroicons - pick one). Never mix sets.
+- **One set**. Keep the project's set (lucide in most shadcn projects). For a new marketing or brand surface consider Phosphor or Tabler, which look less like a default. Never mix sets, never hand-draw icon paths.
 - **One stroke width** (1.5 or 2) and **two or three sizes** tied to text size (16 px with 14 px text, 20 px with 16-18 px text).
 - Icons align to the text's cap height / center; `shrink-0`; color inherits `currentColor`.
 - Icons label actions and objects (nav, toolbars, status, file types). They do not decorate headings or replace words. Icon-only buttons need `aria-label` and usually a tooltip.
@@ -205,9 +205,9 @@ A direction is a coherent bundle of decisions. Pick the one that matches the pro
 ### B. Editorial
 - **For**: docs, blogs, long-form, changelogs, publications, portfolio writing.
 - **Quality bar**: Stripe Press, The Pudding, Craig Mod, Are.na, a well-set Substack.
-- **Type**: a serif or characterful display face for headings (Source Serif 4, Tiempos-style, or a distinctive grotesk) + readable body (serif or sans) at 18 px, ratio 1.333, generous line-height 1.6-1.7, measure 60-70ch.
+- **Type**: a distinctive grotesk for headings, or a serif when the brand or publication has a reason for one (not Fraunces or Instrument Serif by reflex) + readable body at 18 px, ratio 1.333, generous line-height 1.6-1.7, measure 60-70ch.
 - **Spacing / density**: spacious; large vertical rhythm; wide margins.
-- **Color**: warm paper neutral (bg `oklch(0.985 0.008 85)`, ink `oklch(0.2 0.01 60)`), one ink accent for links (e.g. deep red `oklch(0.48 0.16 28)`, 6.8:1 on paper).
+- **Color**: near-white neutral (bg `oklch(0.985 0.002 250)`, ink `oklch(0.2 0.01 250)`), one ink accent for links (e.g. deep blue `oklch(0.42 0.13 255)`). Cream paper with a brass or oxblood accent is a slop tell now (`anti-slop.md` 1.18); use it only if the brand owns it.
 - **Surface**: tonal strategy; radius 0-4 px; rules and whitespace instead of cards; no shadows.
 - **Motion**: nearly none; reading is the experience.
 - **Signature**: typography, footnotes/sidenotes, real images with captions.
@@ -217,7 +217,7 @@ A direction is a coherent bundle of decisions. Pick the one that matches the pro
 - **Quality bar**: Airbnb, Headspace, Duolingo (restrained parts), Cash App, Arc.
 - **Type**: a friendly humanist or rounded-terminal sans (Figtree, Nunito Sans, General Sans-style), base 16 px, ratio 1.25, headings 600-700.
 - **Spacing / density**: spacious; 44-48 px controls; touch-first.
-- **Color**: warm neutral (hue ~50-75, C ~0.01-0.02), one warm or natural accent, e.g. terracotta `oklch(0.56 0.15 38)` (white text 5.0:1) or a green; illustration palette derived from the accent.
+- **Color**: warm neutral (hue ~50-75, C ~0.01-0.02), one natural accent taken from the product, e.g. a green, a berry or terracotta `oklch(0.56 0.15 38)` (white text 5.0:1); illustration palette derived from the accent.
 - **Surface**: shadow strategy; radius 12 px base (8 / 12 / 20); soft two-layer shadows.
 - **Motion**: springy-but-short on occasional UI; one delightful success moment per flow.
 - **Signature**: real photography or a custom illustration style, human copy, generous empty states.
@@ -238,7 +238,9 @@ A direction is a coherent bundle of decisions. Pick the one that matches the pro
 |---|---|
 | Users spend hours in it daily; data, lists, tables | A Tool / Utility |
 | Users mainly read | B Editorial |
+| A physical product people should order | None of the presets by default: derive color from the product's material, and use C's spacing and touch sizes (`marketing.md` section 5) |
 | Non-technical consumers, emotional or lifestyle domain | C Warm Consumer |
+| Non-technical person doing work (owner, clerk, teacher) with lists and forms | A, at comfortable density: 14-16 px text, 44-48 px rows, plain words |
 | Users are developers; code, APIs, terminals | D Technical / Dev |
 | Marketing site for any of the above | The product's direction, opened up one density step |
 

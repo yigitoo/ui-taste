@@ -3,7 +3,7 @@
 Run before declaring UI work done, and use it as the rubric when asked to review/audit. Report findings as: **severity (must / should / nit) - location - problem - fix**.
 
 ## Direction & system
-- [ ] A direction was chosen deliberately (`design-system.md` section 9, or the project's own system) and a 5-line brief exists (SKILL.md section 6).
+- [ ] A direction was chosen deliberately (`design-system.md` section 9, or the project's own system) and a design brief exists (SKILL.md section 6).
 - [ ] Tokens set before components: type scale (one ratio, 5-7 steps), spacing scale, neutral ramp + one accent + states, radius/shadow/border language, density mode.
 - [ ] The default shadcn theme was adapted to the direction (neutral hue, accent, radius, font), not left untouched.
 
@@ -11,6 +11,23 @@ Run before declaring UI work done, and use it as the rubric when asked to review
 - [ ] `node <skill-dir>/scripts/slop-scan.mjs <src>` run; every finding fixed or justified (exceptions recorded in `.slopscanrc.json`).
 - [ ] `anti-slop.md` section 4 quick self-test passes on the screenshots (swap-the-logo test, accent count, effect count, H1 read-aloud, 25% zoom primary action, consistent radii/shadows).
 - [ ] No hype copy, fake proof, Title Case, exclamation marks, emoji icons, sparkles-as-AI, generic "Get started"-only CTAs.
+
+## Marketing pages (skip for app screens)
+- [ ] Dials stated; section list written as question -> evidence -> layout.
+- [ ] Hero: headline <= 2 lines, support <= 20 words, action and visual visible at 1440x900 and 375x812.
+- [ ] No layout family repeated; no kickers beyond one; one theme, one accent, one radius rule.
+- [ ] Real images or labelled slots; missing ones listed in the report. No rectangles posing as a product.
+- [ ] One label per action intent; no wrapped buttons; nav on one line at 1024 px.
+
+## App screens (skip for marketing pages)
+- [ ] The task line is written, and every visible fact serves it.
+- [ ] No sublabels that explain the obvious; no fact shown twice; badges only on exceptions.
+- [ ] Filters, tabs and sort in the URL; default sort answers the task.
+- [ ] Rows clickable with a cue before hover; no movement on hover, select or load; no nested modals or boxes.
+- [ ] The delete pass was done (`product-ui.md` section 7).
+
+## Existing UI (skip for new work)
+- [ ] Mode chosen, audit reported, nothing in `redesign.md` section 4 changed without approval.
 
 ## Structure & system
 - [ ] Uses existing project components/tokens; no duplicate Button/Dialog implementations.
@@ -23,7 +40,7 @@ Run before declaring UI work done, and use it as the rubric when asked to review
 - [ ] Spacing grouped by proximity; consistent section rhythm.
 - [ ] <= 2 font families, limited sizes; headings tight, body comfortable; `tabular-nums` on numbers.
 - [ ] One hero effect max per viewport; no "AI slop" pattern (see `anti-slop.md` and SKILL.md section 8).
-- [ ] Light **and** dark mode both designed (not just inverted); contrast >= 4.5:1 for body text.
+- [ ] App screens: light **and** dark both designed (not just inverted). Marketing pages: one deliberate theme is enough. Contrast >= 4.5:1 for body text.
 - [ ] Real or clearly placeholder content - no fake real-company logos/testimonials.
 
 ## States
@@ -77,6 +94,7 @@ If the project toggles dark mode with a class instead of `prefers-color-scheme`,
 | Dimension | 1-2 (fix) | 3 (fix) | 4 (ship) | 5 |
 |---|---|---|---|---|
 | Hierarchy | Everything equal weight | Primary exists but competes | One clear primary; order readable at 25% zoom | Also reads in grayscale and blurred |
+| Character | Swap the logo and nothing is wrong | Clean but forgettable | One committed anchor from the product | Memorable at 25% zoom |
 | Typography | Ad-hoc sizes, 3+ families | Scale mostly followed | Token scale, 2 families max, display tracking, 45-75ch | Distinct voice that fits the direction |
 | Spacing rhythm | Arbitrary or uniform gaps | Scale used, grouping weak | Scale only; group < between-group < section | Rhythm consistent across every section |
 | Color restraint | Multiple accents, gradients, glow | One accent but decorative use | Neutrals + 1 accent + states; AA contrast | Accent marks only the key action/state |

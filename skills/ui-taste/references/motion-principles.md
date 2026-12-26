@@ -67,7 +67,7 @@ export const spring = {
 | Dialog | `opacity 0, scale 0.96`, from center; overlay fades only |
 | Toast | `y: 8-16px` from its edge + opacity |
 | Page section reveal | `y: 12-24px` + opacity (+ optional `blur(4px)` -> 0) |
-| Never | `scale: 0` (looks like a glitch), > 40 px slides in product UI |
+| Never | `scale: 0` (looks like a glitch), > 40 px slides in product UI (sheets and drawers are the exception: they travel their own width from their edge) |
 
 ## 6. Stagger
 

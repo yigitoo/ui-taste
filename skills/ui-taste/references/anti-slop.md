@@ -100,6 +100,25 @@ The rule behind all of them: **if you cannot say why this element looks the way 
 - **Why slop**: implies everything is clickable; feels floaty; `transition-all` animates layout.
 - **Instead**: hover affordance only on interactive elements, expressed as a subtle background/border change; scale only for small pressables (0.97-0.98 on press).
 
+### 1.18 The "premium" cream page
+- **Tell**: cream background (`#f5f1ea`, `#faf7f1`), brass / clay / oxblood accent, espresso text, Fraunces or Instrument Serif headline with one italic word.
+- **Why slop**: it replaced the purple gradient as the answer to "make it premium". Every cookware, wellness and studio page looks the same.
+- **Instead**: take color from the product's material or light, and a sans display face unless the brand has a serif. Palettes in `marketing.md` section 5.
+
+### 1.19 Colored left border
+- **Tell**: `border-l-4 border-blue-500` on cards, callouts and list items.
+- **Why slop**: a stripe that means nothing, copied from alert boxes.
+- **Instead**: spacing and type for grouping; a state label or icon where there is a state.
+
+### 1.20 Status dots with no status
+- **Tell**: a colored or pulsing dot before badges, nav items and list rows.
+- **Instead**: a dot only for live state that changes, always with a text label.
+
+### 1.21 Fake product shots
+- **Tell**: a "dashboard", terminal or phone built from styled rectangles, with invented data.
+- **Why slop**: it shows visitors something that does not exist.
+- **Instead**: a real screenshot, a real component running on the page, or a labelled empty slot.
+
 ---
 
 ## 2. Copy tells
@@ -138,6 +157,29 @@ The rule behind all of them: **if you cannot say why this element looks the way 
 - **Tell**: "Lorem ipsum", "John Doe", "Acme Inc" left in shipped UI.
 - **Instead**: realistic content in the product's domain, or explicit `[placeholder]` markers that are obviously unfinished.
 
+### 2.8 Text that explains the interface
+- **Tell**: "Invoices - Manage and track all your invoices in one place", a sublabel under every field, a sentence under every heading.
+- **Why slop**: the model narrates what the reader can already see.
+- **Instead**: delete it. Keep text that changes what the user does (`product-ui.md` section 2).
+
+### 2.9 Joined fragments
+- **Tell**: `Design · Build · Ship`, `v2 | Beta | 2026`, `Lisbon — 14:23`.
+- **Why slop**: a separator is used where a layout decision was needed.
+- **Instead**: put facts in columns or lines, or keep only the one that matters.
+
+### 2.10 Em dashes in interface copy
+- **Tell**: "Cast iron — made to last."
+- **Why slop**: readers now take it as a sign of generated text.
+- **Instead**: a period, comma or colon. Applies to visible copy, not to code or an author's quoted words. Ranges use the locale's normal form.
+
+### 2.11 Slogans and mock-poetry
+- **Tell**: "Not a pan. A companion.", "Quietly trusted by", "Notes from the bench", "X, not Y".
+- **Instead**: the literal sentence. Read every string once on its own: if the meaning needs guessing, rewrite it.
+
+### 2.12 One intent, three labels
+- **Tell**: "Get in touch", "Contact us" and "Let's talk" on one page; "Submit" on a form.
+- **Instead**: one label per action, the same in nav, page and footer.
+
 ---
 
 ## 3. Layout tells
@@ -162,10 +204,10 @@ The rule behind all of them: **if you cannot say why this element looks the way 
 - **Why slop**: icons used as decoration lose their meaning as signals.
 - **Instead**: icons where they aid scanning or recognition (nav, actions, file types, status). Headings stand on their own.
 
-### 3.5 Badge/kicker above every heading
+### 3.5 Badge/kicker above every heading (the most repeated tell)
 - **Tell**: a pill "[sparkles emoji] New" or an uppercase tracked kicker ("FEATURES") above every section title.
 - **Why slop**: a reflexive pattern; the heading should carry its own weight.
-- **Instead**: use a kicker only when it adds information (a date, a category, a version). One per page is plenty.
+- **Instead**: no kicker. The heading and its place on the page are enough. Allow one per page, in sentence case, when it carries a fact the heading cannot (a date, an article category).
 
 ### 3.6 Card-itis
 - **Tell**: everything is in a bordered, rounded, shadowed card - even single lines of text, even cards inside cards.
@@ -174,6 +216,22 @@ The rule behind all of them: **if you cannot say why this element looks the way 
 ### 3.7 Dashboard filler
 - **Tell**: four KPI cards with "+12.5%" green arrows and sparkline decoration above a generic chart and a "Recent activity" list.
 - **Instead**: ask which 1-3 numbers the user acts on. Show those with context (period, comparison, target). Real tables with sortable columns beat decorative charts.
+
+### 3.8 Numbered sections
+- **Tell**: `01`, `002 / Features`, "Step 1 / Step 2 / Step 3" above headings.
+- **Instead**: numbers only when order matters to the reader, as in instructions.
+
+### 3.9 Zigzag
+- **Tell**: image left, image right, image left, for the whole page.
+- **Instead**: two in a row at most, then a different layout family.
+
+### 3.10 Hairline under every row
+- **Tell**: a 10-row spec list with a border on each row, on a marketing page.
+- **Instead**: 2-3 groups separated by space, or the few specs that sell and the rest behind a disclosure. Data tables in apps may keep row dividers.
+
+### 3.11 Nested boxes and nested modals
+- **Tell**: a bordered card in a bordered panel; a dialog opened from a dialog.
+- **Instead**: one container level. For the second step use the same dialog, a side panel or a page.
 
 ---
 
@@ -186,6 +244,7 @@ Answer honestly from a screenshot:
 4. Read the H1 aloud. Does it contain a hype verb or could it describe any product? -> slop.
 5. Find the primary action in under a second at 25% zoom. Can't? -> no hierarchy.
 6. Are radii, shadows and borders from a small consistent set? No -> slop.
+7. Cover the headings' small labels, sublabels and badges with your hand. Did you lose anything? No -> delete them.
 
 Then run the scanner for the mechanical part:
 
@@ -195,10 +254,10 @@ node <skill-dir>/scripts/slop-scan.mjs src --json     # for you to parse
 node <skill-dir>/scripts/slop-scan.mjs src --strict   # exit 1 above threshold (CI)
 ```
 
-Configuration (`.slopscanrc.json` in the project root): `threshold`, `allowHues` (e.g. `["purple"]` when the brand really is purple), `allowWords`, `extraWords`, `ignore` (globs), `disable` (rule ids), `limits` (`backdropBlur`, `shadow2xl`, `largeRadius`, `accentHues`, `scrollReveal`, `hoverScale`, `genericCta`), `extensions`. Suppress one line with a `slop-scan-ignore` comment on it, or `slop-scan-ignore-next-line` above it.
+Configuration (`.slopscanrc.json` in the project root): `threshold`, `allowHues` (e.g. `["purple"]` when the brand really is purple), `allowWords`, `extraWords`, `ignore` (globs), `disable` (rule ids), `limits` (`backdropBlur`, `shadow2xl`, `largeRadius`, `accentHues`, `scrollReveal`, `hoverScale`, `genericCta`, `eyebrow`, `leftBorder`, `pulse`, `separator`, `marquee`, `emDash`), `extensions`. Suppress one line with a `slop-scan-ignore` comment on it, or `slop-scan-ignore-next-line` above it.
 
 The scanner catches the greppable tells (gradients, gradient text, blur/glow counts, emoji, hype words, radius density, accent-hue count). It cannot see hierarchy, rhythm or copy quality - that is what the screenshot critique is for. A clean scan is necessary, not sufficient.
 
 ---
 
-Credits: several tells and the scored-critique idea are adapted from the design skills in gstack by Garry Tan (MIT, github.com/garrytan/gstack), rewritten for ui-taste.
+Credits: several tells and the scored-critique idea are adapted from the design skills in gstack by Garry Tan (MIT, github.com/garrytan/gstack), rewritten for ui-taste. 1.18-1.21, 2.8-2.12 and 3.8-3.11 draw on taste-skill by Leonxlnx (MIT, github.com/Leonxlnx/taste-skill) and deslop-ui (gwevans/skills, MIT).

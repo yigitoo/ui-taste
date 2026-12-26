@@ -4,7 +4,7 @@ How to pick between the 13 libraries - and, before that, the visual direction. S
 
 ## 0. Visual direction (pick before any library)
 
-Libraries do not decide how a product looks; the direction does. Pick one per surface from `design-system.md` section 9 and write the 5-line brief (SKILL.md section 6).
+Libraries do not decide how a product looks; the direction does. Pick one per surface from `design-system.md` section 9 and write the design brief (SKILL.md section 6).
 
 | Signal | Direction | Allowed L5 | Not |
 |---|---|---|---|
@@ -15,6 +15,23 @@ Libraries do not decide how a product looks; the direction does. Pick one per su
 | "Make it professional" with no other context | **A** for app, **A or D** for marketing | One hero effect at most | Anything in `anti-slop.md` |
 
 The project's existing design system beats this table.
+
+### When an official system is the answer
+
+If the product lives inside one of these ecosystems, install the official package instead of imitating it, and do not mix it with shadcn.
+
+| Product | Package |
+|---|---|
+| Microsoft 365 / enterprise Windows-adjacent | `@fluentui/react-components` |
+| IBM ecosystem, dense enterprise analytics | `@carbon/react` |
+| Shopify admin app | Polaris web components |
+| Atlassian Marketplace app | `@atlaskit/*` |
+| GitHub-adjacent tool | `@primer/react` |
+| UK public service | `govuk-frontend` |
+| US federal service | `@uswds/uswds` |
+| Material product | `@mui/material` in React; `@material/web` is in maintenance mode |
+
+Check the current docs before installing. Glass, bento, brutalism and "liquid glass" on the web are styles, not systems: there is no official package, so build them in CSS and do not claim otherwise.
 
 ## 1. Primitive base (pick once per project, never mix)
 

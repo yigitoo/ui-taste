@@ -27,7 +27,7 @@ Ask (or infer from the brand) which register each page is in. Most "generic AI U
 ## 3. Typography
 
 - One sans for UI (Geist, Inter, Figtree, Manrope...) + optional one display or mono. Never three families.
-- Type scale (marketing): 14 / 16 / 18 / 20 / 24 / 32 / 48 / 64-72. Product UI rarely needs more than 4 sizes.
+- Type scale (marketing): up to 7 sizes, e.g. 14 / 16 / 20 / 24 / 32 / 48 / 64. Product UI rarely needs more than 4-5.
 - Headings: tight tracking (`tracking-tight`, display sizes `tracking-tighter`), `text-balance`. Body: `text-pretty`, line-height 1.5-1.7.
 - Weight contrast beats size contrast in dense UI (500 vs 400, 600 for titles). Avoid 300 on screens below 16 px.
 - Numbers in tables, prices, stats, timers: `tabular-nums`.

@@ -91,3 +91,13 @@ test("CLI: --json output, --strict exit codes, bad flag", () => {
   assert.equal(run("--nope").status, 2)
   assert.equal(run("does/not/exist").status, 2)
 })
+
+test("v1.2 rules: reflex fixture trips each one, its clean twin trips none", () => {
+  const got = rules(scan([fx("reflex")], mergeConfig({}), root))
+  for (const id of [
+    "eyebrow", "left-border", "pulse", "separator", "marquee", "em-dash", "reflex-serif", "cream-premium",
+    "section-number", "scroll-cue", "scroll-listener", "viewport-height", "vague-button",
+  ]) assert.ok(got.has(id), `expected rule ${id}`)
+  const clean = scan([fx("reflex-clean")], mergeConfig({}), root)
+  assert.deepEqual(clean.findings, [], JSON.stringify(clean.findings, null, 2))
+})

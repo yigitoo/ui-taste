@@ -27,6 +27,12 @@ export const DEFAULTS = {
     scrollReveal: 3, // more than N scroll-triggered reveals
     hoverScale: 3, // more than N hover:scale-105+
     genericCta: 2, // more than N "Get started" / "Learn more" labels
+    eyebrow: 1, // more than N uppercase + tracked labels
+    leftBorder: 0, // more than N colored left accent borders
+    pulse: 1, // more than N pulsing/pinging elements (skeletons excluded)
+    separator: 2, // more than N "a · b" strings in visible copy
+    marquee: 1, // more than N marquees
+    emDash: 0, // more than N em dashes in visible copy
   },
 }
 
@@ -60,6 +66,19 @@ const RULES = {
   "placeholder-copy": { weight: 2, fix: "Use realistic domain content or explicit [placeholder] markers the owner must fill." },
   "accent-hues": { weight: 3, fix: "Neutral ramp + one accent + semantic states only; move raw palette classes to semantic tokens." },
   "scroll-reveal": { weight: 2, fix: "Content is visible on load; keep at most one choreographed moment per page." },
+  "eyebrow": { weight: 2, fix: "Drop the kicker; the heading is enough. Keep one per page at most, only if it carries a fact." },
+  "left-border": { weight: 1, fix: "Group with spacing and type; show a state with a label or icon, not a colored stripe." },
+  "pulse": { weight: 1, fix: "Pulse only for live state that changes, with a text label." },
+  "separator": { weight: 1, fix: "Lay facts out in columns or lines, or keep only the one that matters." },
+  "marquee": { weight: 1, fix: "One marquee per page at most." },
+  "em-dash": { weight: 1, fix: "Use a period, comma or colon in visible copy." },
+  "reflex-serif": { weight: 2, fix: "Fraunces / Instrument Serif is the default 'premium' face. Use the brand's face or a sans, or allow it with a reason (disable: reflex-serif)." },
+  "cream-premium": { weight: 3, fix: "Cream page + brass/oxblood accent is the default 'premium' look. Take color from the product's material (marketing.md section 5)." },
+  "section-number": { weight: 1, fix: "Remove decorative numbering; number only real sequences." },
+  "scroll-cue": { weight: 1, fix: "Delete the scroll cue." },
+  "scroll-listener": { weight: 2, fix: "Use CSS scroll timelines, IntersectionObserver, ScrollTrigger or useScroll." },
+  "viewport-height": { weight: 1, fix: "Use min-h-[100dvh] / min-height: 100dvh so mobile browser bars do not cut content." },
+  "vague-button": { weight: 1, fix: "Name the result: \"Create invoice\", \"Send reminder\"." },
   "hover-scale": { weight: 1, fix: "Hover affordance on interactive elements only, as a subtle background/border change; scale only on press (0.97-0.98)." },
 }
 
@@ -127,6 +146,33 @@ function cssColorGroup(token) {
   }
   const named = { purple: "purple", violet: "purple", indigo: "purple", fuchsia: "purple", magenta: "purple", blueviolet: "purple", mediumpurple: "purple", rebeccapurple: "purple", darkviolet: "purple", mediumslateblue: "purple" }
   return named[t] ?? null
+}
+
+// "cream" page background or "brass / clay / oxblood" accent; null otherwise.
+export function warmKind(token) {
+  const t = token.toLowerCase()
+  if (t.startsWith("#")) {
+    const c = hexToHsl(t)
+    if (!c) return null
+    if (c.l >= 0.87 && c.l < 0.985 && c.h >= 25 && c.h <= 60 && c.s >= 0.15) return "cream"
+    if (c.l >= 0.25 && c.l <= 0.55 && c.s >= 0.3 && c.s <= 0.85 && (c.h <= 45 || c.h >= 345)) return "brass"
+    return null
+  }
+  const m = t.match(/^oklch\(\s*([\d.]+)(%?)\s+([\d.]+)\s+([\d.]+)/)
+  if (!m) return null
+  const L = m[2] ? Number(m[1]) / 100 : Number(m[1]), C = Number(m[3]), H = Number(m[4])
+  if (L >= 0.9 && C >= 0.006 && C <= 0.05 && H >= 50 && H <= 105) return "cream"
+  if (L >= 0.35 && L <= 0.65 && C >= 0.07 && C <= 0.18 && H >= 15 && H <= 90) return "brass"
+  return null
+}
+
+// CSS rule that sets text-transform: uppercase and positive letter-spacing; reported once, on the uppercase line.
+function isUpperTracked(lines, i) {
+  if (!/text-transform\s*:\s*uppercase/.test(lines[i])) return false
+  let a = i, b = i
+  while (a > 0 && i - a < 12 && !/[{]/.test(lines[a])) a--
+  while (b < lines.length - 1 && b - i < 12 && !/[}]/.test(lines[b])) b++
+  return /letter-spacing\s*:\s*(?:0?\.\d*[1-9]|[1-9])/.test(lines.slice(a, b + 1).join(" "))
 }
 
 const CSS_COLOR_RE = /#[0-9a-fA-F]{3,8}\b|(?:rgba?|hsla?|oklch)\([^)]*\)|\b(?:purple|violet|indigo|fuchsia|magenta|blueviolet|mediumpurple|rebeccapurple|darkviolet|mediumslateblue)\b/g
@@ -297,6 +343,26 @@ export function scanSource(rel, content, cfg, acc) {
       }
     }
 
+    // ---- reflex defaults and layout tells
+    if (!isMd && !isComment) {
+      const tw = /\buppercase\b/.test(line) && /\btracking-(?:wide|wider|widest|\[)/.test(line)
+      const css = isUpperTracked(lines, i)
+      if (tw || css) note("eyebrow", i)
+      if (/\bborder-l-(?:[248]|\[\d+px\])(?![\w-])/.test(line) && /\bborder-(?:l-)?(?:primary|accent|(?:red|rose|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink)-\d{2,3})\b/.test(line)) note("leftBorder", i)
+      const bl = line.match(/border-(?:left|inline-start)\s*:\s*([2-9]|1\d)px\s+solid\s+([^;]+)/)
+      if (bl && !/transparent|--(?:border|line|rule|muted)/.test(bl[2]) && (/var\(/.test(bl[2]) || (bl[2].match(CSS_COLOR_RE) ?? []).some((t) => cssColorGroup(t)))) note("leftBorder", i)
+      if (/\banimate-(?:ping|pulse)\b/.test(line) && !/skeleton|\bbg-muted\b/i.test(line)) note("pulse", i)
+      if (/<(?:Marquee|InfiniteSlider|LogoLoop)\b|<marquee\b/.test(line)) note("marquee", i)
+      if (/\bFraunces\b|\bInstrument[ _+]Serif\b/.test(line)) add("reflex-serif", i, "Fraunces / Instrument Serif")
+      if (/addEventListener\(\s*["'`]scroll["'`]/.test(line)) add("scroll-listener", i, "scroll event listener")
+      if (/(?<![\w-])(?:min-)?h-screen\b|(?<![\w-])(?:min-)?height\s*:\s*100vh/.test(line) && !/100[ds]vh/.test(lines[i + 1] ?? "")) add("viewport-height", i, "100vh / h-screen")
+      for (const t of line.match(CSS_COLOR_RE) ?? []) {
+        const k = warmKind(t)
+        if (k === "cream" && /background|--(?:bg|background|paper|surface|canvas|cream|page)\b|\bbg-\[/.test(line)) note("cream", i)
+        if (k === "brass" && /accent|primary|brand|brass|clay|oxblood|\bbg-\[|\btext-\[|background|(?:^|[;{\s])color\s*:/.test(line)) note("brass", i)
+      }
+    }
+
     // ---- glow
     if (!isMd) {
       if (/\bshadow-\[0(?:px)?_0(?:px)?_\d/.test(line) || /\bshadow-(?:purple|indigo|violet|fuchsia|pink|blue|cyan|sky|emerald|rose)-\d{2,3}(?:\/\d+)?\b/.test(line) || /\bdrop-shadow-\[0(?:px)?_0(?:px)?_\d/.test(line))
@@ -332,6 +398,19 @@ export function scanSource(rel, content, cfg, acc) {
     }
     if (copy.some((c) => /[A-Za-z]!(?=\s*$|\s*["'`<]|\s+[A-Z])/.test(c))) add("exclamation", i, "Exclamation mark in UI copy")
     if (copy.some((c) => /\blorem ipsum\b|\bdolor sit amet\b|\bJohn Doe\b|\bJane Doe\b/i.test(c))) add("placeholder-copy", i, "Placeholder copy (lorem ipsum / John Doe)")
+    if (isMarkup) {
+      for (const c of copy) {
+        if (/\u2014|&mdash;/.test(c) && !/^\W*(?:\u2014|&mdash;)\W*$/.test(c)) { note("emDash", i); break }
+      }
+      for (const c of copy) if (/\S\s(?:\u00b7|\u2022|&middot;|\|)\s\S/.test(c)) { note("separator", i); break }
+      const lone = line.match(/<(?!t[dh]\b|time\b|option\b|code\b)[A-Za-z][^>]*>\s*(0\d)\s*<\//)
+      if (lone) add("section-number", i, `Decorative number "${lone[1]}"`)
+      for (const t of textNodes(line)) {
+        if (/^(?:0\d|00\d)(?:\s*(?:[/.:\u00b7\u2014-]\s*.*)?)$/.test(t)) add("section-number", i, `Decorative number "${t}"`)
+        if (/^(?:\u2193\s*)?scroll(?:\s+(?:down|to explore|to discover|for more))?(?:\s*\u2193)?$/i.test(t)) add("scroll-cue", i, `Scroll cue "${t}"`)
+      }
+      if (/<button\b|<Button\b/.test(line)) for (const t of textNodes(line)) if (/^(?:submit|ok|okay|click here|confirm)$/i.test(t)) add("vague-button", i, `Button says "${t}"`)
+    }
     if (isMarkup && /<h[1-6][\s>]|<button\b|<Button\b|Title\b/.test(line)) {
       for (const t of textNodes(line)) {
         const w = t.split(/\s+/).filter((x) => /^[A-Za-z]/.test(x))
@@ -362,6 +441,13 @@ function projectFindings(acc, cfg) {
   if (over("scrollReveal", L.scrollReveal)) mk("scroll-reveal", acc.scrollReveal, `${acc.scrollReveal.length} scroll-triggered reveals (limit ${L.scrollReveal})`)
   if (over("hoverScale", L.hoverScale)) mk("hover-scale", acc.hoverScale, `hover:scale-105+ used ${acc.hoverScale.length}x (limit ${L.hoverScale})`)
   if (over("genericCta", L.genericCta)) mk("generic-cta", acc.genericCta, `"Get started"/"Learn more" used ${acc.genericCta.length}x (limit ${L.genericCta})`)
+  if (over("eyebrow", L.eyebrow)) mk("eyebrow", acc.eyebrow, `Uppercase tracked labels in ${acc.eyebrow.length} places (limit ${L.eyebrow})`)
+  if (over("leftBorder", L.leftBorder)) mk("left-border", acc.leftBorder, `Colored left accent border ${acc.leftBorder.length}x`)
+  if (over("pulse", L.pulse)) mk("pulse", acc.pulse, `Pulsing elements ${acc.pulse.length}x (limit ${L.pulse})`)
+  if (over("separator", L.separator)) mk("separator", acc.separator, `Facts joined with separators ${acc.separator.length}x (limit ${L.separator})`)
+  if (over("marquee", L.marquee)) mk("marquee", acc.marquee, `${acc.marquee.length} marquees (limit ${L.marquee})`)
+  if (over("emDash", L.emDash)) mk("em-dash", acc.emDash, `Em dash in visible copy on ${acc.emDash.length} line(s)`)
+  if (acc.cream?.length && acc.brass?.length) mk("cream-premium", [acc.cream[0], acc.brass[0]], "Cream background with a brass / clay / oxblood accent")
   const allow = new Set(cfg.allowHues.map((h) => TW_HUES[h] ?? h))
   const byGroup = new Map()
   for (const h of acc.hue ?? []) if (!allow.has(h.group) && !byGroup.has(h.group)) byGroup.set(h.group, h)
