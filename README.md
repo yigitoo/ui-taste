@@ -1,67 +1,105 @@
-<div align="center">
+<p align="center">
+  <img src="assets/hero.png" alt="ui-taste. Crossed out above the name: purple gradient, glow, sparkles, cream and serif, kicker, KPI tiles, badges, fake logos." width="100%">
+</p>
 
-# ui-taste
+<p align="center">
+  <b>A skill that teaches your coding agent what to leave out of an interface, and what to commit to.</b>
+</p>
 
-### One agent skill that gives your AI coding agent *design-engineer taste*.
+<p align="center">
+  <a href="https://github.com/yigitoo/ui-taste/releases/latest"><img src="https://img.shields.io/github/v/release/yigitoo/ui-taste?style=flat-square&color=0d3b2c" alt="Latest release"></a>
+  <a href="https://github.com/yigitoo/ui-taste/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/yigitoo/ui-taste/check.yml?branch=main&style=flat-square&label=checks" alt="Checks"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0d3b2c?style=flat-square" alt="MIT license"></a>
+</p>
 
-It knows **13 of the best React UI & motion libraries**, picks the right one for each job,
-and refuses to ship generic "AI-looking" interfaces.
-
-[![License: MIT](https://img.shields.io/badge/license-MIT-black.svg?style=flat-square)](LICENSE)
-[![Agent Skill](https://img.shields.io/badge/agent%20skill-SKILL.md-black?style=flat-square)](skills/ui-taste/SKILL.md)
-[![Libraries](https://img.shields.io/badge/libraries-13-black?style=flat-square)](#-the-13-libraries)
-[![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Cursor%20%7C%20Codex%20%7C%20any%20SKILL.md%20agent-black?style=flat-square)](#-install)
-
-[Install](#-install) · [What it does](#-what-it-does) · [Libraries](#-the-13-libraries) · [How it decides](#-how-it-decides) · [Examples](examples/prompts.md) · [Docs](docs/)
-
-</div>
-
----
-
-```text
-You:    "Build a landing page for my SaaS and make it feel premium."
-
-Agent without ui-taste:  purple gradient · glassmorphism · 6 animated effects · emoji bullets · fake logos
-Agent with ui-taste:     reads your stack → plans one hero effect → shadcn sections → real copy slots
-                         → Magic UI marquee for social proof → Motion Primitives headline reveal
-                         → reduced-motion safe → slop-scan + scored screenshot critique → 40-point checklist
-```
-
-## ✨ What it does
-
-AI agents can write UI code. What they lack is **judgment**: which library, how much motion, when to stop. `ui-taste` is that judgment, packaged as a single [Agent Skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview).
-
-- 🧭 **Routes every UI need to the right tool** across 6 layers - from plain CSS to WebGL - with a "need → tool → not" table and tie-breakers for overlapping libraries.
-- 🎚️ **Enforces a motion budget**: frequent UI gets 100-200 ms and no bounce; rare moments get personality. Every animation needs a one-word reason.
-- 🎨 **Brings visual taste**: registers (tool / product / editorial / marketing / expressive), spacing, type, color, depth, states, and an "AI slop" detector.
-- 🔍 **Reads your project first**: a zero-dependency script detects framework, Tailwind version, shadcn base (Base UI / Radix / React Aria), package manager and installed libraries - then recommends.
-- 🧩 **Wires registries correctly** for `@magicui`, `@motion-primitives`, `@react-bits`, `@animate-ui`, `@coss` and Origin UI legacy.
-- ♿ **Accessibility & performance by default**: reduced motion, focus, keyboard, GPU-only properties, lazy-loaded heavy effects, RSC boundaries.
-- ⚖️ **Licensing aware**: flags Commons-Clause components before they end up in a template you sell.
-- 📚 **Current, verified facts** (Dec 2026): shadcn's Base UI default, Motion v14, GSAP's all-free plugins, Vaul's unmaintained status, Origin UI → coss.
-
-## 🧭 New in v1.2: the surface decides the rules
-
-- **Marketing, product and redesign work now follow different rules.** [marketing.md](skills/ui-taste/references/marketing.md) covers hero, sections, imagery and what to do when no photos exist. [product-ui.md](skills/ui-taste/references/product-ui.md) is about subtraction: less text, fewer badges, behavior that stays put. [redesign.md](skills/ui-taste/references/redesign.md) audits first and lists what needs approval.
-- **Clean is not enough.** Marketing pages must commit to one memorable anchor, a tone, a jump in scale and a voice.
-- **13 new `slop-scan` rules**, including the cream-and-brass "premium" look, kickers, decorative numbering, scroll cues, vague buttons and scroll listeners.
-
-## 🛡️ Since v1.1: professional means never AI slop
-
-Ask for a "professional" interface and ui-taste now treats generic output as a bug, not a style.
-
-- 🧱 **Direction before pixels** - the agent picks one of 4 named directions (**Tool / Utility**, **Editorial**, **Warm Consumer**, **Technical / Dev**), writes a short design brief with real products as the quality bar, and sets tokens before writing a single component. [design-system.md](skills/ui-taste/references/design-system.md)
-- 📐 **A real design system, not vibes** - type scale by ratio, spacing ladder, OKLCH neutral ramp + one accent + states, WCAG 2.2 AA contrast targets, radius/shadow/border language, density modes, icon rules, dark-mode rules and a Tailwind v4 `@theme` example.
-- 🚫 **Anti-slop catalog** - 40+ tells across visuals, copy and layout (purple gradients, gradient text, glass, glow, `rounded-2xl` everything, emoji icons, sparkles, the template landing page, fake proof, "Unlock / Seamless / Supercharge", Title Case, centered body text...), each with *why it reads as slop* and *what a senior designer does instead*. [anti-slop.md](skills/ui-taste/references/anti-slop.md)
-- 🔎 **`slop-scan.mjs`** - a zero-dependency scanner for `tsx/jsx/html/css/vue/svelte/astro/md` that flags the greppable tells with `file:line`, a fix, and a score. `--json`, `--strict` (exit 1 above threshold, for CI), `.slopscanrc.json` allowlists for brand exceptions, inline `slop-scan-ignore`.
-- 📸 **Mandatory scored self-critique** - Playwright screenshots (desktop/mobile, light/dark), then a 1-5 score on hierarchy, typography, spacing rhythm, color restraint, motion purpose, copy specificity, accessibility and polish. **Anything below 4 gets fixed before the agent may say "done".**
+<p align="center">
+  <a href="#install">Install</a> &nbsp;&nbsp;
+  <a href="#before-and-after">Before and after</a> &nbsp;&nbsp;
+  <a href="#how-it-works">How it works</a> &nbsp;&nbsp;
+  <a href="#the-scanner">Scanner</a> &nbsp;&nbsp;
+  <a href="#the-13-libraries">Libraries</a> &nbsp;&nbsp;
+  <a href="docs/">Docs</a>
+</p>
 
 ```bash
-node ~/.claude/skills/ui-taste/scripts/slop-scan.mjs src            # report
-node ~/.claude/skills/ui-taste/scripts/slop-scan.mjs src --strict   # CI gate
+npx skills add yigitoo/ui-taste
 ```
 
-`.slopscanrc.json` (optional, plain JSON - brand exceptions and limits):
+Works with Claude Code, Cursor, Codex and any agent that reads `SKILL.md`. Then ask for UI the way you normally would.
+
+## Before and after
+
+Each pair is the same brief given to the same model, with only the skill version changed. These are the real outputs, with the briefs shortened here. You can [open the HTML](examples/comparison) or read [the full comparison](docs/COMPARISON.md), including what still went wrong.
+
+### A landing page
+
+> "Landing page for a small company that makes a cast-iron pan. We want people to order. Should feel premium."
+
+![Landing page made with v1.1 beside the one made with v1.2](assets/landing.png)
+
+| | v1.1 did this | v1.2 does this instead |
+|:-:|---|---|
+| **1** | Cream page with a brick-red button, the usual answer to "premium" | Takes near-black and ember from cast iron and heat |
+| **2** | Serif headline because it felt upmarket | One wide sans with a voice, used at a real jump in scale |
+| **3** | Drew the product, then apologized in a caption | Turned a true fact, 26 cm, into the visual |
+| **4** | A line under every spec | One giant number, then a short explanation |
+
+### An app screen
+
+> "Invoices screen for a small-business accounting app. The owner opens it to see who hasn't paid and chase them."
+
+![Invoices screen made with v1.1 beside the one made with v1.2](assets/invoices.png)
+
+| | v1.1 did this | v1.2 does this instead |
+|:-:|---|---|
+| **1** | Five summary tiles before the work starts | One total, then the list |
+| **2** | A badge on all 10 visible rows | A badge on the 5 overdue rows out of 14 |
+| **3** | Facts joined with dots: `INV-1042 · Storefront signage` | The invoice number alone |
+| **4** | The same total shown twice | Shown once |
+
+### On a phone
+
+![Both pages at 375 pixels wide, v1.1 beside v1.2](assets/phones.png)
+
+### Clean was not enough
+
+![Three versions of the landing page: before, first attempt, shipped](assets/iteration.png)
+
+The first draft of v1.2 removed every cliché and produced the grey page in the middle. So the skill now asks for something positive as well: one anchor people would remember, a tone, a jump in scale and a voice.
+
+## How it works
+
+![Five steps: name the surface, pick a direction, build low, delete, look at it](assets/flow.png)
+
+1. **Name the surface.** [Marketing](skills/ui-taste/references/marketing.md), [product](skills/ui-taste/references/product-ui.md) and [redesign](skills/ui-taste/references/redesign.md) work load different rules, because a landing page and an invoice list fail in opposite ways.
+2. **Pick a direction.** The agent writes a short brief and sets [tokens](skills/ui-taste/references/design-system.md) before any component.
+3. **Build low.** It uses the simplest layer that solves the problem, from plain CSS up to WebGL, on the libraries your project already has.
+4. **Delete.** Text, borders, badges and effects that nobody would miss come out.
+5. **Look at it.** It scans the code, takes screenshots and scores them. Anything under 4 out of 5 gets fixed before the agent says it is done.
+
+### Motion has a budget
+
+![Animation length by how often people see it: constant 100 to 200 ms, occasional 200 to 300 ms, rare 300 to 800 ms](assets/motion.png)
+
+The more often someone sees an animation, the shorter it gets. Every animation needs a one-word reason, and reduced motion is respected. [Motion principles](skills/ui-taste/references/motion-principles.md)
+
+## The scanner
+
+`slop-scan` finds the tells a script can find. It has 30 rules and no dependencies, and it never edits your files.
+
+```console
+$ node ~/.claude/skills/ui-taste/scripts/slop-scan.mjs src
+
+  src/Hero.tsx:6  [ai-gradient] +3  Purple/indigo gradient
+    fix: Use the brand's single accent as a solid color
+  src/Hero.tsx:14  [vague-button] +1  Button says "Submit"
+    fix: Name the result: "Create invoice", "Send reminder".
+```
+
+*Shortened example.* Add `--strict` to fail a CI build, or `--json` to parse the result. A clean scan does not mean a good design: both v1.1 pages above pass the threshold. The [catalog of 44 tells](skills/ui-taste/references/anti-slop.md) explains why each one reads as generic and what to do instead.
+
+<details>
+<summary>Allow your brand's exceptions with <code>.slopscanrc.json</code></summary>
 
 ```json
 {
@@ -74,36 +112,31 @@ node ~/.claude/skills/ui-taste/scripts/slop-scan.mjs src --strict   # CI gate
 }
 ```
 
-## 🚀 Install
+</details>
 
-**Any agent that supports skills (skills.sh CLI)**
-```bash
-npx skills add yigitoo/ui-taste
-```
+## Install
 
-**Claude Code - one-liner (personal, available in every project)**
-```bash
-curl -fsSL https://raw.githubusercontent.com/yigitoo/ui-taste/main/install.sh | bash
-```
+| Where | How |
+|---|---|
+| Any agent with skills support | `npx skills add yigitoo/ui-taste` |
+| Claude Code, all projects | `curl -fsSL https://raw.githubusercontent.com/yigitoo/ui-taste/main/install.sh \| bash` |
+| Claude Code, one project | `curl -fsSL https://raw.githubusercontent.com/yigitoo/ui-taste/main/install.sh \| bash -s -- --project` |
+| Claude.ai and Claude Desktop | Upload `ui-taste.skill` from the [latest release](https://github.com/yigitoo/ui-taste/releases/latest) in the skill settings |
 
-**Claude Code - per project (commit it so your team gets it too)**
-```bash
-curl -fsSL https://raw.githubusercontent.com/yigitoo/ui-taste/main/install.sh | bash -s -- --project
-```
+Cursor, Codex, custom folders and updating: [docs/INSTALL.md](docs/INSTALL.md).
 
-**Manual**
-```bash
-git clone https://github.com/yigitoo/ui-taste.git
-cp -r ui-taste/skills/ui-taste ~/.claude/skills/        # or .claude/skills/ in your repo
-```
+### Try it
 
-**Claude.ai / Claude Desktop** - download `ui-taste.skill` from the [latest release](https://github.com/yigitoo/ui-taste/releases/latest) and upload it in Claude's skill settings (where your plan allows custom skills).
+- "Build a pricing page with a monthly and yearly toggle. Premium but calm."
+- "Our dashboard feels generic. Make it feel like Linear without adding effects."
+- "Deslop this settings page."
+- "Review the motion on this page. What is slow or unnecessary?"
 
-More options (Cursor, Codex, custom dirs, updating): [docs/INSTALL.md](docs/INSTALL.md).
+More in [examples/prompts.md](examples/prompts.md).
 
-Then just work normally - the skill triggers on UI tasks. Or call it explicitly: *"use ui-taste to …"*.
+## The 13 libraries
 
-## 📦 The 13 libraries
+ui-taste picks between these and tells the agent how to install them from their official sources. It does not bundle their code.
 
 | Layer | Library | Role in ui-taste | Reference |
 |---|---|---|---|
@@ -121,108 +154,47 @@ Then just work normally - the skill triggers on UI tasks. Or call it explicitly:
 | L5 Animated | [Magic UI](https://github.com/magicuidesign/magicui) | Landing-page polish | [magicui.md](skills/ui-taste/references/libraries/magicui.md) |
 | L5 Animated | [React Bits](https://github.com/DavidHDev/react-bits) | Expressive, WebGL-heavy statement pieces | [react-bits.md](skills/ui-taste/references/libraries/react-bits.md) |
 
-ui-taste does **not** bundle or redistribute any of these libraries' code. It teaches the agent when and how to install them from their official sources.
+Some have licenses that matter if you sell templates. See [licensing.md](skills/ui-taste/references/licensing.md).
 
-## 🧠 How it decides
-
-```mermaid
-flowchart TD
-    A[UI request] --> B[Read the project<br/>detect-stack.mjs]
-    B --> DIR[Direction before pixels<br/>pick A-D · 5-line brief · tokens]
-    DIR --> C{Which register?<br/>tool · product · editorial · marketing · expressive}
-    C --> D[Plan: components per layer<br/>+ motion budget per element<br/>+ at most ONE hero effect]
-    D --> E{Lowest layer that solves it}
-    E -->|L0| F[CSS / View Transitions]
-    E -->|L1-L2| G[shadcn on the project's base<br/>coss / Origin]
-    E -->|L3| H[Sonner · Vaul · cmdk]
-    E -->|L4| I[AutoAnimate < Motion < GSAP]
-    E -->|L5| J[Animate UI · Motion Primitives<br/>Magic UI · React Bits]
-    F & G & H & I & J --> K[Polish: spacing → type → states → motion]
-    K --> S[Self-critique<br/>slop-scan + screenshots + 1-5 rubric<br/>anything below 4 gets fixed]
-    S --> L[Review checklist<br/>a11y · reduced motion · perf · licensing]
-```
-
-**The motion gate** - how often a user sees something decides how much it may move:
-
-| Frequency | Examples | Budget |
-|---|---|---|
-| Constant | press, hover, tabs, menus, ⌘K | 100-200 ms, ease-out, no bounce |
-| Occasional | dialogs, sheets, toasts, accordions | 200-300 ms, low-bounce spring |
-| Rare | hero, onboarding, success | 300-800 ms, staggers, personality |
-
-**The anti-slop list** - things the skill refuses to ship: purple-blue gradient + glass + emoji hero · everything fading up on scroll · 3+ "wow" effects per viewport · `hover:scale-105` on every card · hand-rolled modals without focus management · WebGL behind forms · fake logos and testimonials · "Unlock / Seamless / Supercharge" copy. Full catalog: [anti-slop.md](skills/ui-taste/references/anti-slop.md).
-
-## 🗂️ What's inside
+<details>
+<summary>What is in the skill folder</summary>
 
 ```text
 skills/ui-taste/
-├── SKILL.md                     # the orchestrator: directives, layers, routing, gate, workflow
-├── references/
-│   ├── marketing.md             # landing pages, portfolios: dials, hero, imagery, proof
-│   ├── product-ui.md            # app screens: say less, show less, behavior, tables
-│   ├── redesign.md              # audit first, order of change, what needs approval
-│   ├── scroll-patterns.md       # sticky stack, horizontal pan, reveals
-│   ├── skill-flow.md            # optional companion skills for motion and polish
-│   ├── polish-cheatsheet.md     # one-line UI and performance fixes
-│   ├── design-system.md         # tokens before pixels + 4 named directions with presets
-│   ├── anti-slop.md             # tell → why → fix catalog (visual, copy, layout)
-│   ├── decision-matrix.md       # direction, need → tool, mixing rules, tie-breakers
-│   ├── taste.md                 # registers, spacing, type, color, depth, states, content
-│   ├── motion-principles.md     # durations, easing, springs, stagger, perf, a11y
-│   ├── stack-setup.md           # installs, registries, RSC boundaries, root providers
-│   ├── recipes.md               # 15 section blueprints (hero, pricing, dashboard, ⌘K, chat…)
-│   ├── review-checklist.md      # the ship/no-ship rubric + scored screenshot critique
-│   ├── licensing.md             # MIT vs Commons Clause vs GSAP standard license
-│   └── libraries/               # 13 deep-dive files, one per library
+├── SKILL.md                     # the entry point: priorities, routing, workflow
+├── references/                  # loaded only when a task needs them
+│   ├── marketing.md             # landing pages and portfolios
+│   ├── product-ui.md            # app screens
+│   ├── redesign.md              # changing something that exists
+│   ├── design-system.md         # tokens and directions
+│   ├── anti-slop.md             # tell, why, fix
+│   ├── decision-matrix.md       # which library for which need
+│   ├── taste.md                 # layout, type, color, states
+│   ├── motion-principles.md     # durations, easing, accessibility
+│   ├── scroll-patterns.md       # sticky stack, horizontal pan
+│   ├── recipes.md               # 15 section blueprints
+│   ├── review-checklist.md      # the rubric
+│   ├── stack-setup.md           # registries and setup
+│   ├── skill-flow.md            # optional companion skills
+│   ├── polish-cheatsheet.md     # one-line fixes
+│   ├── licensing.md
+│   └── libraries/               # one file per library
 └── scripts/
-    ├── detect-stack.mjs         # read-only stack report (human or --json)
-    ├── slop-scan.mjs            # read-only AI-slop scanner (human, --json, --strict)
-    ├── setup-registries.mjs     # merge curated registries into components.json
-    └── fetch-sources.sh         # shallow-clone all 13 repos for grep-level verification
+    ├── slop-scan.mjs            # the scanner
+    ├── detect-stack.mjs         # reads your framework, Tailwind, shadcn base
+    ├── setup-registries.mjs     # adds registries to components.json
+    └── fetch-sources.sh         # fetches library source to check facts
 ```
 
-Progressive disclosure: the agent loads `SKILL.md` (~250 lines) and pulls reference files only when the task needs them.
+</details>
 
-## 🛠️ Scripts
+## Contributing
 
-```bash
-# What's in this project? (framework, Tailwind, shadcn base, libraries, recommendations)
-node ~/.claude/skills/ui-taste/scripts/detect-stack.mjs
+Seen a tell the skill misses, or a fact that went stale? [Open an issue](https://github.com/yigitoo/ui-taste/issues/new/choose). A screenshot helps most. [CONTRIBUTING.md](CONTRIBUTING.md) covers pull requests, and the [FAQ](docs/FAQ.md) and [philosophy](docs/PHILOSOPHY.md) explain the choices.
 
-# Add @magicui, @motion-primitives, @react-bits, @animate-ui, @coss to components.json
-node ~/.claude/skills/ui-taste/scripts/setup-registries.mjs --dry-run
+If it improves something you ship, a star helps other people find it.
 
-# Scan for AI-slop tells (gradients, glass, glow, emoji, hype copy, radius/accent overuse)
-node ~/.claude/skills/ui-taste/scripts/slop-scan.mjs src --strict
-
-# Grab the real source of all 13 libraries for the agent to grep
-bash ~/.claude/skills/ui-taste/scripts/fetch-sources.sh
-```
-
-## 💬 Example prompts
-
-- *"Build a pricing page with monthly/yearly toggle. Premium but calm."*
-- *"Our dashboard feels generic. Make it feel like Linear without adding effects."*
-- *"Add a ⌘K palette with navigation, recent items and actions."*
-- *"Make every shadcn component in this app animated, consistently."*
-- *"Review the motion on this page - what's slow, janky or unnecessary?"*
-- *"Hero section with one statement WebGL background that won't kill mobile."*
-
-More, with what the skill does for each: [examples/prompts.md](examples/prompts.md).
-
-## 🤝 Works alongside official skills
-
-Several libraries now ship their own agent skills (shadcn, Magic UI, Animate UI, Motion, Sonner). ui-taste is the **decision layer above them**: it chooses the tool and the amount of motion, then defers to the official skill for API specifics. Install both for the best results - see [docs/LIBRARIES.md](docs/LIBRARIES.md).
-
-## 📖 Docs
-
-- [Installation](docs/INSTALL.md) - every agent, every method, updating, uninstalling
-- [Philosophy](docs/PHILOSOPHY.md) - what "taste" means here and why the rules exist
-- [Libraries](docs/LIBRARIES.md) - versions, licenses, official skills/MCPs, and what changed in 2026
-- [FAQ](docs/FAQ.md)
-- [Contributing](CONTRIBUTING.md)
-
-## 🙏 Credits
+## Credits
 
 Built on the shoulders of the people who made these libraries: Matt Perry (Motion), the GreenSock team & Webflow (GSAP), FormKit (AutoAnimate), shadcn (shadcn/ui), WorkOS & the Radix / Base UI teams, Cal.com & Origin UI (coss), Skyleen / imskyleen (Animate UI), Julien Thibeaut (Motion Primitives), Dillion Verma & the Magic UI team, David Haz (React Bits), Emil Kowalski (Sonner, Vaul) and Paco Coursey (cmdk). Motion principles are informed by Emil Kowalski's writing on animation and by the official skills these projects publish.
 
@@ -230,16 +202,15 @@ Parts of the anti-slop catalog, the scored design critique and the idea of a pat
 
 Marketing and redesign guidance draws on [taste-skill](https://github.com/Leonxlnx/taste-skill) (Leonxlnx) and product UI guidance on [deslop-ui](https://github.com/gwevans/skills) (Grant Evans), both MIT. See [NOTICE.md](NOTICE.md).
 
-## 📄 License
+## License
 
-[MIT](LICENSE) © Yiğit Gümüş. The libraries referenced keep their own licenses - see [licensing.md](skills/ui-taste/references/licensing.md).
+[MIT](LICENSE) © Yiğit Gümüş. The libraries keep their own licenses.
 
----
+<details>
+<summary>Türkçe</summary>
 
-<div align="center">
+`ui-taste`, yapay zekâ kod asistanına arayüzde neyi çıkaracağını ve neyi öne çıkaracağını öğreten bir skill. Landing sayfaları, uygulama ekranları ve yeniden tasarım için ayrı kurallar kullanır, 13 kütüphane arasından işe uygun olanı seçer ve sonucu ekran görüntüsüyle denetler.
 
-**If this saved you from one more purple gradient, consider giving it a ⭐**
+Kurulum: `npx skills add yigitoo/ui-taste`
 
-<sub>🇹🇷 Türkçe: <code>ui-taste</code>, yapay zekâ kod asistanına tasarım mühendisi zevki kazandıran tek bir skill. 13 UI/animasyon kütüphanesini tanır, her iş için doğru olanı seçer, animasyon bütçesini korur ve "yapay zekâ yapmış gibi" görünen arayüzleri engeller. Kurulum: <code>npx skills add yigitoo/ui-taste</code></sub>
-
-</div>
+</details>

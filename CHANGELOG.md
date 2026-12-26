@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- New illustrated README with real before-and-after pages, `docs/COMPARISON.md` and the sample HTML in `examples/comparison/`.
+
 ## v1.2.0 - 2026-12-26
 - **The surface decides the rules**: new `references/marketing.md`, `references/product-ui.md`, `references/redesign.md` and `references/scroll-patterns.md`; `SKILL.md` picks between them first.
 - Marketing briefs name an anchor, tone, scale jump and voice; the critique rubric gains a Character row. Guidance for pages that have no photos yet.

@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoices</title>
+<!--
+Sample data only. The business, customers, emails and phone numbers are fictional.
+"Today" is fixed (see TODAY) so the lateness figures stay stable. Nothing is really sent or saved.
+-->
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(oklch(.985 .002 255),oklch(.16 .006 255));
+  --card:light-dark(oklch(1 0 0),oklch(.195 .007 255));
+  --muted:light-dark(oklch(.962 .004 255),oklch(.235 .008 255));
+  --fg:light-dark(oklch(.2 .012 255),oklch(.95 .004 255));
+  --fg-2:light-dark(oklch(.5 .014 255),oklch(.73 .012 255));
+  --border:light-dark(oklch(.91 .006 255),oklch(.29 .009 255));
+  --input:light-dark(oklch(.66 .012 255),oklch(.52 .012 255));
+  --accent:light-dark(oklch(.45 .13 255),oklch(.74 .11 252));
+  --on-accent:light-dark(oklch(.99 0 0),oklch(.17 .02 255));
+  --accent-soft:light-dark(oklch(.955 .02 255),oklch(.27 .04 255));
+  --danger:light-dark(oklch(.5 .18 27),oklch(.77 .13 25));
+  --danger-soft:light-dark(oklch(.955 .022 25),oklch(.27 .05 25));
+  --r:6px; --r-lg:10px; --h:36px;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --shadow:0 1px 2px oklch(0 0 0/.08),0 12px 32px oklch(0 0 0/.14);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+h1{font-size:28px;line-height:1.2;letter-spacing:-.02em;font-weight:600;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;letter-spacing:-.01em;font-weight:600}
+h3{font-size:14px;font-weight:600}
+.sub{color:var(--fg-2);font-size:13px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+::selection{background:var(--accent-soft)}
+
+.btn{height:var(--h);padding:0 14px;border:1px solid var(--border);border-radius:var(--r);background:var(--card);font-weight:500;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:transform .12s var(--ease),background-color .12s var(--ease)}
+.btn:hover{background:var(--muted)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:color-mix(in oklab,var(--accent),var(--fg) 12%)}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.ghost:hover{background:var(--muted)}
+.btn:disabled{opacity:.55;cursor:default;transform:none}
+.spin{width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.field{display:grid;gap:4px;align-content:start;min-width:0}
+.field>span,.lbl{font-weight:500;font-size:13px}
+input:not([type=checkbox]),select,textarea{width:100%;min-width:0;height:var(--h);padding:0 10px;background:var(--card);border:1px solid var(--input);border-radius:var(--r)}
+textarea{height:auto;padding:8px 10px;resize:vertical;line-height:1.55}
+[aria-invalid=true]{border-color:var(--danger)!important}
+.err{color:var(--danger);font-size:13px}
+input[type=checkbox]{width:16px;height:16px;margin:0;accent-color:var(--accent);cursor:pointer}
+
+main{max-width:1120px;margin:0 auto;padding:32px 24px 96px}
+header{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}
+.owed{margin-top:4px;font-size:16px;color:var(--fg-2)}
+.owed b{color:var(--fg);font-weight:600}
+
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.tabs button{border:0;background:none;padding:0 12px;height:40px;cursor:pointer;color:var(--fg-2);font-weight:500;white-space:nowrap;box-shadow:inset 0 -2px transparent}
+.tabs button[aria-pressed=true]{color:var(--fg);box-shadow:inset 0 -2px var(--accent)}
+.tabs button:hover{color:var(--fg)}
+.tabs button:focus-visible{outline-offset:-2px}
+.tabs small{font-size:13px;margin-left:6px;color:var(--fg-2)}
+
+/* filters and bulk actions share one reserved row, so nothing shifts on selection */
+.bar{min-height:64px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 0}
+.bar input[type=search]{width:280px}
+.bar select{width:auto}
+.bar .grow{flex:1}
+
+.list{background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg)}
+.row{display:grid;grid-template-columns:40px minmax(180px,1.5fr) minmax(120px,1fr) minmax(120px,1fr) 112px 144px;column-gap:16px;align-items:center;padding:0 16px 0 4px;min-height:60px;border-top:1px solid var(--border);position:relative}
+.row.head{min-height:40px;border-top:0;color:var(--fg-2);font-size:13px;position:sticky;top:0;background:var(--card);z-index:2;border-bottom:1px solid var(--border);border-radius:var(--r-lg) var(--r-lg) 0 0}
+.row.head+#rows .row:first-child{border-top:0}
+#rows .row{cursor:pointer}
+#rows .row:hover{background:var(--muted)}
+#rows .row.sel{background:var(--accent-soft)}
+#rows .row:last-child{border-radius:0 0 var(--r-lg) var(--r-lg)}
+.pick{display:grid;place-items:center;align-self:stretch;cursor:pointer}
+.cust{min-width:0}
+.name{display:block;border:0;background:none;padding:0;max-width:100%;text-align:left;font-weight:600;cursor:pointer;color:var(--accent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.name:hover{text-decoration:underline}
+.sort{border:0;background:none;padding:0;cursor:pointer;color:inherit;height:100%;min-height:32px;justify-self:start}
+.sort[aria-pressed=true]{color:var(--fg);text-decoration:underline;text-underline-offset:4px}
+.num{text-align:right;justify-self:end}
+.amt{font-weight:600}
+.late{display:inline-block;padding:1px 8px;border-radius:4px;background:var(--danger-soft);color:var(--danger);font-weight:600;font-size:13px}
+.act{justify-self:end}
+.act .btn{--h:32px;width:132px}
+.empty{padding:48px 24px;text-align:center;display:grid;gap:12px;justify-items:center}
+
+dialog{color:var(--fg);background:var(--card);border:1px solid var(--border);border-radius:var(--r-lg);padding:0;box-shadow:var(--shadow);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);
+  opacity:0;transform:scale(.96);transition:opacity .14s var(--ease),transform .14s var(--ease),display .14s allow-discrete,overlay .14s allow-discrete}
+dialog[open]{opacity:1;transform:none;transition-duration:.22s}
+@starting-style{dialog[open]{opacity:0;transform:scale(.96)}}
+dialog::backdrop{background:oklch(0 0 0/.4)}
+#new{width:min(680px,calc(100vw - 24px))}
+#panel{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(440px,100vw);border-radius:0;border-width:0 0 0 1px;transform:translateX(32px)}
+#panel[open]{transform:none}
+@starting-style{#panel[open]{opacity:0;transform:translateX(32px)}}
+.sheet{display:flex;flex-direction:column;max-height:calc(100dvh - 26px)}
+#panel .sheet{height:100%;max-height:100%}
+.dh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 24px 12px}
+.db{padding:4px 24px 20px;overflow:auto;display:grid;gap:16px;align-content:start;flex:1;min-height:0}
+.df{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:12px 24px;border-top:1px solid var(--border)}
+.df .left{margin-right:auto}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;margin:0}
+dt{color:var(--fg-2)}
+dd{margin:0;text-align:right;overflow-wrap:anywhere}
+dd a{color:var(--accent)}
+ul{list-style:none;margin:0;padding:0}
+.lines li{display:flex;justify-content:space-between;gap:16px;padding:6px 0}
+.lines li.total{border-top:1px solid var(--border);font-weight:600;margin-top:4px;padding-top:10px}
+.recips li{display:grid;grid-template-columns:20px 1fr auto;gap:12px;align-items:center;min-height:44px}
+.items{display:grid;gap:8px}
+.item{display:grid;grid-template-columns:1fr 72px 112px 36px;gap:8px;align-items:start}
+.item .btn{padding:0;width:36px}
+.items-head{display:grid;grid-template-columns:1fr 72px 112px 36px;gap:8px}
+.newtotal{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;font-weight:600}
+
+#toast{position:fixed;inset:auto 16px 16px auto;margin:0;border:1px solid var(--border);border-radius:var(--r-lg);background:var(--card);color:var(--fg);box-shadow:var(--shadow);padding:8px 8px 8px 16px;min-height:52px;align-items:center;gap:12px;max-width:calc(100vw - 32px)}
+#toast:popover-open{display:flex;animation:up .22s var(--ease)}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+@media (max-width:800px){
+  :root{--h:44px}
+  input,select,textarea{font-size:16px!important}
+  main{padding:20px 12px 96px}
+  .bar input[type=search]{width:100%}
+  .bar select{flex:1}
+  .bar .grow{display:none}
+  .row{grid-template-columns:44px 1fr auto;grid-template-areas:"pick cust amt" "pick status status" "pick last act";row-gap:4px;padding:12px 12px 12px 0;column-gap:8px}
+  .row>.pick{grid-area:pick;align-self:stretch;min-height:44px}
+  .cust{grid-area:cust}.status{grid-area:status}.last{grid-area:last}.row>.num{grid-area:amt}.act{grid-area:act;align-self:end}
+  .status .sub{display:inline;margin-left:8px}
+  .act .btn{--h:44px;width:auto}
+  .name{min-height:24px}
+  .row.head{display:flex;position:static;min-height:44px;padding:0 12px 0 0;gap:16px}
+  .last .vh{position:static;width:auto;height:auto;clip-path:none;color:var(--fg-2);font-size:13px}
+  .last div.sub{display:none}
+  .tabs{gap:0}.tabs button{padding:0 8px}
+  .row.head>span{display:none}
+  .row.head>.pick{width:44px;margin-right:-8px}
+  .cols{grid-template-columns:1fr}
+  .dh,.db,.df{padding-left:16px;padding-right:16px}
+  .item{grid-template-columns:72px 1fr 44px}
+  .item .desc{grid-column:1/-1}
+  .item .btn{width:44px}
+  .items-head{display:none}
+  #toast{inset:auto 12px 12px 12px;justify-content:space-between}
+}
+@media (prefers-reduced-motion:reduce){
+  dialog,#panel,.btn,dialog[open]{transform:none!important}
+  @starting-style{dialog[open],#panel[open]{transform:none}}
+  #toast:popover-open{animation-name:fade}
+  .spin{animation-duration:2s}
+}
+@keyframes fade{from{opacity:0}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>Invoices</h1>
+      <p class="owed" id="owed" aria-live="polite"></p>
+    </div>
+    <button class="btn primary" id="newBtn">Create invoice</button>
+  </header>
+
+  <nav class="tabs" id="tabs" aria-label="Filter by status"></nav>
+
+  <div class="bar" id="filters">
+    <input type="search" id="q" placeholder="Search customer or invoice number" aria-label="Search customer or invoice number">
+    <select id="period" aria-label="Issue date">
+      <option value="any">Any issue date</option>
+      <option value="30">Issued in last 30 days</option>
+      <option value="90">Issued in last 90 days</option>
+      <option value="older">Issued over 90 days ago</option>
+    </select>
+    <span class="grow"></span>
+    <button class="btn" id="chase"></button>
+  </div>
+  <div class="bar" id="bulk" hidden>
+    <strong id="bulkText" aria-live="polite"></strong>
+    <span class="grow"></span>
+    <button class="btn ghost" id="clearSel">Clear selection</button>
+    <button class="btn primary" id="bulkSend"></button>
+  </div>
+
+  <div class="list">
+    <div class="row head">
+      <label class="pick"><input type="checkbox" id="all" aria-label="Select all invoices that can be reminded"></label>
+      <button class="sort" data-sort="customer">Customer</button>
+      <button class="sort" data-sort="urgent">Status</button>
+      <span>Last reminder</span>
+      <button class="sort num" data-sort="amount">Amount</button>
+      <span></span>
+    </div>
+    <ul id="rows"></ul>
+  </div>
+</main>
+
+<dialog id="panel" aria-labelledby="pTitle"></dialog>
+
+<dialog id="remind" aria-labelledby="rTitle">
+  <form class="sheet" id="rForm" novalidate></form>
+</dialog>
+
+<dialog id="new" aria-labelledby="nTitle">
+  <form class="sheet" id="nForm" novalidate>
+    <div class="dh"><h2 id="nTitle">New invoice</h2><button type="button" class="btn ghost" data-close>Close</button></div>
+    <div class="db">
+      <label class="field"><span>Customer</span><select id="nCust" aria-describedby="eCust"></select><span class="err" id="eCust"></span></label>
+      <div class="cols" id="newCust" hidden>
+        <label class="field"><span>Customer name</span><input id="nName" autocomplete="off" aria-describedby="eName"><span class="err" id="eName"></span></label>
+        <label class="field"><span>Email</span><input id="nEmail" type="email" autocomplete="off" aria-describedby="eEmail"><span class="err" id="eEmail"></span></label>
+      </div>
+      <div class="cols">
+        <label class="field"><span>Issue date</span><input type="date" id="nDate" aria-describedby="eDate"><span class="err" id="eDate"></span></label>
+        <label class="field"><span>Payment due</span><select id="nTerms"><option value="0">On receipt</option><option value="7">In 7 days</option><option value="14" selected>In 14 days</option><option value="30">In 30 days</option></select><span class="sub" id="dueHint"></span></label>
+      </div>
+      <div class="items">
+        <div class="items-head lbl" aria-hidden="true"><span>Description</span><span>Qty</span><span>Unit price</span></div>
+        <div class="items" id="items"></div>
+        <span class="err" id="eItems" role="alert"></span>
+        <div><button type="button" class="btn" id="addItem">Add line</button></div>
+      </div>
+      <div class="newtotal"><span>Total</span><span id="nTotal">$0.00</span></div>
+    </div>
+    <div class="df">
+      <button type="button" class="btn ghost left" id="discard">Discard</button>
+      <button type="submit" class="btn" value="draft">Save draft</button>
+      <button type="submit" class="btn primary" value="send">Create and send</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" popover="manual" role="status"><span id="tMsg"></span><button class="btn ghost" id="tUndo">Undo</button><button class="btn ghost" id="tClose">Dismiss</button></div>
+
+<script>
+(()=>{
+const TODAY='2026-12-26', SENDER='Juniper & Co. Design';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+const day=s=>Date.UTC(...s.split('-').map((v,i)=>i===1?v-1:+v))/864e5;
+const iso=d=>new Date(d*864e5).toISOString().slice(0,10);
+const date=s=>new Date(day(s)*864e5).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC',...(s.slice(0,4)!==TODAY.slice(0,4)&&{year:'numeric'})});
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+
+const customers={
+  'Alder Street Bakery':['accounts@alderbakery.example','(503) 555-0142'],
+  'Bright Path Physio':['office@brightpath.example','(503) 555-0187'],
+  'Cobalt Cycle Works':['billing@cobaltcycle.example','(503) 555-0119'],
+  'Dunmore Family Dental':['ap@dunmoredental.example','(503) 555-0164'],
+  'Fernhill Nursery':['','(503) 555-0133'],
+  'Harbor & Pine Cafe':['hello@harborpine.example','(503) 555-0175'],
+  'Kestrel Roofing':['payables@kestrelroofing.example','(503) 555-0108'],
+  'Marigold Events':['finance@marigoldevents.example','(503) 555-0151'],
+  'Okafor Legal':['admin@okaforlegal.example','(503) 555-0196'],
+  'Vantage Home Inspections':['books@vantagehome.example','(503) 555-0127']
+};
+const inv=(no,customer,issued,due,items,extra={})=>({no,customer,issued,due,items,reminders:[],paid:null,draft:false,...extra});
+let data=[
+  inv(1031,'Kestrel Roofing','2026-09-28','2026-10-12',[['Vehicle wrap design',1,2400],['Print production',1,1780]],{reminders:['2026-10-20','2026-11-06','2026-12-04']}),
+  inv(1038,'Marigold Events','2026-10-26','2026-11-09',[['Event signage package',1,3250]],{reminders:['2026-11-16','2026-12-18']}),
+  inv(1041,'Fernhill Nursery','2026-11-09','2026-11-23',[['Spring catalog layout',24,65]]),
+  inv(1044,'Harbor & Pine Cafe','2026-11-20','2026-12-04',[['Menu redesign',1,680],['Table cards',60,3.5]],{reminders:['2026-12-11']}),
+  inv(1047,'Cobalt Cycle Works','2026-12-01','2026-12-15',[['Product photography',6,145]]),
+  inv(1049,'Okafor Legal','2026-12-10','2026-12-31',[['Stationery set',1,940]]),
+  inv(1050,'Dunmore Family Dental','2026-12-12','2027-01-11',[['Website refresh, first half',1,2850]]),
+  inv(1051,'Alder Street Bakery','2026-12-18','2027-01-01',[['Holiday box packaging',1,1125]]),
+  inv(1052,'Vantage Home Inspections','2026-12-22','2027-01-05',[['Report template design',8,95]]),
+  inv(1053,'Bright Path Physio','2026-12-23','2027-01-06',[['Clinic brochure',1,520]],{draft:true}),
+  inv(1048,'Harbor & Pine Cafe','2026-12-04','2026-12-18',[['Gift card design',1,310]],{paid:'2026-12-15'}),
+  inv(1046,'Alder Street Bakery','2026-11-24','2026-12-08',[['Window lettering',1,465]],{paid:'2026-12-08'}),
+  inv(1043,'Bright Path Physio','2026-11-13','2026-11-27',[['Appointment cards',500,.6]],{paid:'2026-12-02',reminders:['2026-12-01']}),
+  inv(1036,'Dunmore Family Dental','2026-10-19','2026-11-02',[['Signage design',1,1575]],{paid:'2026-10-30'})
+];
+
+const total=i=>i.items.reduce((s,[,q,p])=>s+Math.round(q*p*100),0)/100;
+const sum=a=>a.reduce((s,i)=>s+Math.round(total(i)*100),0)/100;
+const unpaid=i=>!i.paid&&!i.draft;
+const late=i=>unpaid(i)?Math.max(0,day(TODAY)-day(i.due)):0;
+const last=i=>i.reminders.at(-1);
+const num=i=>'INV-'+i.no;
+const find=no=>data.find(i=>i.no===+no);
+
+const TABS=[['all','All',()=>true],['unpaid','Unpaid',unpaid],['overdue','Overdue',i=>late(i)>0],['draft','Drafts',i=>i.draft],['paid','Paid',i=>i.paid]];
+const SORTS=['urgent','amount','customer'];
+const params=new URLSearchParams(location.hash.slice(1));
+const state={tab:TABS.some(t=>t[0]===params.get('tab'))?params.get('tab'):'all',q:params.get('q')||'',period:['30','90','older'].includes(params.get('period'))?params.get('period'):'any',sort:SORTS.includes(params.get('sort'))?params.get('sort'):'urgent'};
+const selected=new Set();
+
+const rank=i=>late(i)?0:unpaid(i)?1:i.draft?2:3;
+const compare={
+  urgent:(a,b)=>rank(a)-rank(b)||(rank(a)===3?day(b.paid)-day(a.paid):day(a.due)-day(b.due)),
+  amount:(a,b)=>total(b)-total(a),
+  customer:(a,b)=>a.customer.localeCompare(b.customer)||a.no-b.no
+};
+function visible(){
+  const q=state.q.trim().toLowerCase(), test=TABS.find(t=>t[0]===state.tab)[2];
+  return data.filter(i=>{
+    const age=day(TODAY)-day(i.issued);
+    return test(i)&&(!q||(i.customer+' '+num(i)).toLowerCase().includes(q))&&(state.period==='any'||(state.period==='older'?age>90:age<=+state.period));
+  }).sort(compare[state.sort]);
+}
+
+function status(i){
+  if(i.paid) return `Paid<div class="sub">${date(i.paid)}</div>`;
+  if(i.draft) return `Draft`;
+  const d=day(i.due)-day(TODAY);
+  if(d<0) return `<span class="late">${plural(-d,'day')} late</span><div class="sub">due ${date(i.due)}</div>`;
+  return `${d===0?'Due today':d===1?'Due tomorrow':`Due in ${d} days`}<div class="sub">${date(i.due)}</div>`;
+}
+function lastText(i){
+  const r=last(i);
+  if(!r) return unpaid(i)?'<span class="sub">None yet</span>':'';
+  const d=day(TODAY)-day(r);
+  return `${d===0?'Today':d===1?'Yesterday':date(r)}${i.reminders.length>1?`<div class="sub">${i.reminders.length} sent</div>`:''}`;
+}
+function action(i){
+  if(i.draft) return `<button class="btn" data-send="${i.no}" aria-label="Send invoice ${num(i)}">Send invoice</button>`;
+  if(!unpaid(i)) return '';
+  if(last(i)===TODAY) return ''; // the Last reminder column already says "Today"
+  return `<button class="btn" data-remind="${i.no}" aria-label="Send reminder to ${esc(i.customer)} for ${num(i)}">Send reminder</button>`;
+}
+const canRemind=i=>unpaid(i)&&last(i)!==TODAY;
+
+function render(){
+  const list=visible();
+  for(const no of selected) if(!list.some(i=>i.no===no&&canRemind(i))) selected.delete(no);
+
+  $('#tabs').innerHTML=TABS.map(([k,label,f])=>`<button data-tab="${k}" aria-pressed="${state.tab===k}">${label}<small>${data.filter(f).length}</small></button>`).join('');
+
+  const owed=list.filter(unpaid);
+  $('#owed').innerHTML=state.tab==='paid'?`<b>${money(sum(list))}</b> paid`:state.tab==='draft'?`<b>${money(sum(list))}</b> not yet sent`:state.tab==='overdue'?`<b>${money(sum(list))}</b> overdue`:`<b>${money(sum(owed))}</b> owed to you`;
+
+  $('#rows').innerHTML=list.length?list.map(i=>`
+    <li class="row${selected.has(i.no)?' sel':''}" data-no="${i.no}">
+      ${canRemind(i)?`<label class="pick"><input type="checkbox" data-pick="${i.no}" ${selected.has(i.no)?'checked':''} aria-label="Select ${num(i)}, ${esc(i.customer)}"></label>`:'<span class="pick"></span>'}
+      <div class="cust"><button class="name" data-open="${i.no}">${esc(i.customer)}</button><div class="sub">${num(i)}</div></div>
+      <div class="status">${status(i)}</div>
+      <div class="last">${lastText(i)&&`<span class="vh">Last reminder: </span>`}${lastText(i)}</div>
+      <div class="num amt">${money(total(i))}</div>
+      <div class="act">${action(i)}</div>
+    </li>`).join(''):empty();
+
+  const can=list.filter(canRemind), all=$('#all');
+  all.disabled=!can.length;
+  all.checked=can.length>0&&can.every(i=>selected.has(i.no));
+  all.indeterminate=selected.size>0&&!all.checked;
+
+  // overdue and not chased in the past week
+  const due=chaseable();
+  $('#chase').hidden=!due.length;
+  $('#chase').textContent=`Select ${due.length} overdue to chase`;
+  $('#chase').title='Overdue with no reminder in the past 7 days';
+
+  const sel=data.filter(i=>selected.has(i.no));
+  $('#filters').hidden=sel.length>0;
+  $('#bulk').hidden=!sel.length;
+  $('#bulkText').textContent=`${sel.length} selected, ${money(sum(sel))}`;
+  $('#bulkSend').textContent=sel.length===1?'Review reminder':`Review ${sel.length} reminders`;
+
+  $$('[data-sort]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sort===state.sort));
+  const p=new URLSearchParams();
+  if(state.tab!=='all')p.set('tab',state.tab); if(state.q)p.set('q',state.q); if(state.period!=='any')p.set('period',state.period); if(state.sort!=='urgent')p.set('sort',state.sort);
+  try{history.replaceState(null,'',location.pathname+location.search+(p.size?'#'+p:''))}catch{}
+}
+const chaseable=()=>visible().filter(i=>late(i)&&(!last(i)||day(TODAY)-day(last(i))>=7));
+function empty(){
+  if(state.q||state.period!=='any') return `<li class="empty"><h3>No invoices match these filters</h3><button class="btn" data-reset>Clear filters</button></li>`;
+  const msg={overdue:'Nobody is late. Nothing to chase.',unpaid:'Everything sent has been paid.',draft:'No drafts waiting to be sent.',paid:'Payments you record show up here.',all:'Create your first invoice to start tracking what you are owed.'}[state.tab];
+  return `<li class="empty"><h3>${msg}</h3><button class="btn" data-new>Create invoice</button></li>`;
+}
+
+/* toast with optional undo */
+let tTimer, undoFn;
+function toast(msg,undo){
+  const t=$('#toast'); clearTimeout(tTimer); if(t.matches(':popover-open'))t.hidePopover();
+  $('#tMsg').textContent=msg; undoFn=undo; $('#tUndo').hidden=!undo; t.showPopover();
+  tTimer=setTimeout(()=>t.hidePopover(),8000);
+}
+$('#tUndo').onclick=()=>{const f=undoFn;$('#toast').hidePopover();f?.()};
+$('#tClose').onclick=()=>$('#toast').hidePopover();
+
+/* detail panel */
+function openPanel(no){
+  const i=find(no), [email,phone]=customers[i.customer];
+  $('#panel').innerHTML=`<div class="sheet">
+    <div class="dh"><div><h2 id="pTitle">${esc(i.customer)}</h2><p class="sub">${num(i)}, issued ${date(i.issued)}</p></div><button class="btn ghost" data-close autofocus>Close</button></div>
+    <div class="db">
+      <div>${status(i)}</div>
+      <dl>${phone?`<dt>Phone</dt><dd><a href="tel:${phone.replace(/\D/g,'')}">${phone}</a></dd>`:''}<dt>Email</dt><dd>${email?`<a href="mailto:${esc(email)}">${esc(email)}</a>`:'None on file'}</dd></dl>
+      <ul class="lines">${i.items.map(([d,q,p])=>`<li><span>${esc(d)}${q!==1?`<div class="sub">${q} at ${money(p)}</div>`:''}</span><span>${money(Math.round(q*p*100)/100)}</span></li>`).join('')}<li class="total"><span>Total</span><span>${money(total(i))}</span></li></ul>
+      ${i.reminders.length?`<div><h3>Reminders sent</h3><ul class="lines">${[...i.reminders].reverse().map(r=>`<li><span>${date(r)}</span></li>`).join('')}</ul></div>`:''}
+    </div>
+    ${i.paid?'':`<div class="df">
+      ${i.draft?`<button class="btn primary" data-send="${i.no}">Send invoice</button>`:`<button class="btn" data-paid="${i.no}">Mark as paid</button>${canRemind(i)?`<button class="btn primary" data-remind="${i.no}">Send reminder</button>`:''}`}
+    </div>`}</div>`;
+  $('#panel').showModal();
+}
+
+/* reminder and invoice sending share one review dialog */
+let job=null;
+const TEMPLATE={
+  reminder:`Hi {customer},\n\nA quick reminder that invoice {number} for {amount} {timing}. Could you let us know when to expect payment?\n\nThank you,\n${SENDER}`,
+  invoice:`Hi {customer},\n\nHere is invoice {number} for {amount}, due {due}.\n\nThank you,\n${SENDER}`
+};
+const fill=(t,i)=>t.replace(/\{(\w+)\}/g,(m,k)=>({customer:i.customer,number:num(i),amount:money(total(i)),due:date(i.due),timing:late(i)?`was due on ${date(i.due)}`:`is due on ${date(i.due)}`}[k]??m));
+
+function openSend(ids,kind){
+  const list=ids.map(find); job={ids,kind,busy:false};
+  const one=list.length===1, i=list[0], word=kind==='invoice'?'invoice':'reminder';
+  const recent=list.filter(x=>kind==='reminder'&&last(x)&&day(TODAY)-day(last(x))<7);
+  const emailField=x=>`<label class="field"><span>${one?'To':'Email for '+esc(x.customer)}</span><input type="email" data-email="${x.no}" value="${esc(customers[x.customer][0])}" placeholder="name@company.com"><span class="err">${customers[x.customer][0]?'':'No email on file. Add one to send; it is saved to this customer.'}</span></label>`;
+  $('#rForm').innerHTML=`
+    <div class="dh"><div><h2 id="rTitle">${one?`Send ${word} to ${esc(i.customer)}`:`Send ${list.length} reminders`}</h2><p class="sub">${one?`${num(i)}, ${money(total(i))}`:`${money(sum(list))} across ${plural(list.length,'invoice')}`}</p></div><button type="button" class="btn ghost" data-close>Close</button></div>
+    <div class="db">
+      ${recent.length?`<p>${one?`You already reminded them on ${date(last(i))}.`:`${recent.length} of these were reminded in the past 7 days.`}</p>`:''}
+      ${one?emailField(i):`<ul class="recips">${list.map(x=>`<li><input type="checkbox" data-inc="${x.no}" checked aria-label="Include ${esc(x.customer)}"><span>${esc(x.customer)}<div class="sub">${num(x)}${late(x)?', '+plural(late(x),'day')+' late':''}</div></span><span>${money(total(x))}</span></li>`).join('')}</ul>${list.filter(x=>!customers[x.customer][0]).map(emailField).join('')}`}
+      <label class="field"><span>Message</span><textarea id="msg" rows="8">${esc(one?fill(TEMPLATE[kind],i):TEMPLATE[kind])}</textarea>${one?'':'<span class="sub">Words in {braces} are filled in for each customer.</span>'}</label>
+      <span class="err" id="eSend" role="alert"></span>
+    </div>
+    <div class="df"><button class="btn primary" id="doSend">${one?`Send ${word}`:`Send ${list.length} reminders`}</button></div>`;
+  $('#remind').showModal();
+  ($('#rForm [data-email][value=""]')||$('#doSend')).focus();
+}
+$('#rForm').onchange=e=>{
+  if(!e.target.dataset.inc)return;
+  const n=$$('[data-inc]:checked').length, b=$('#doSend');
+  b.disabled=!n; b.textContent=n===1?'Send 1 reminder':`Send ${n} reminders`;
+  const x=find(e.target.dataset.inc), f=$(`[data-email="${x.no}"]`); if(f)f.closest('label').hidden=!e.target.checked;
+};
+$('#rForm').onsubmit=e=>{
+  e.preventDefault();
+  const current=job;
+  const ids=$$('[data-inc]').length?$$('[data-inc]:checked').map(c=>+c.dataset.inc):current.ids;
+  const fields=$$('[data-email]').filter(f=>ids.includes(+f.dataset.email));
+  let bad;
+  fields.forEach(f=>{const ok=/^\S+@\S+\.\S+$/.test(f.value.trim());f.setAttribute('aria-invalid',!ok);f.nextElementSibling.textContent=ok?'':'Enter an email address like name@company.com.';if(!ok)bad??=f});
+  if(bad)return bad.focus();
+  if(!navigator.onLine){$('#eSend').textContent='Not sent because you are offline. Reconnect and try again.';return}
+  const b=$('#doSend'); b.disabled=true; b.innerHTML='<span class="spin" aria-hidden="true"></span>Sending';
+  current.busy=true;
+  setTimeout(()=>{
+    if(job!==current||!$('#remind').open)return; // closed before it went out
+    fields.forEach(f=>customers[find(f.dataset.email).customer][0]=f.value.trim());
+    ids.map(find).forEach(i=>{ if(current.kind==='invoice')i.draft=false; else i.reminders.push(TODAY); selected.delete(i.no) });
+    $('#remind').close(); render();
+    toast(current.kind==='invoice'?`Invoice sent to ${find(ids[0]).customer}`:ids.length===1?`Reminder sent to ${find(ids[0]).customer}`:`${ids.length} reminders sent`);
+  },700);
+};
+
+function markPaid(no){
+  const i=find(no); i.paid=TODAY; $('#panel').close(); render();
+  toast(`${num(i)} marked as paid`,()=>{i.paid=null;render()});
+}
+
+/* new invoice: typed input survives closing the dialog until saved or discarded */
+const itemRow=()=>{
+  const d=document.createElement('div'); d.className='item';
+  d.innerHTML=`<input class="desc" aria-label="Description" placeholder="What you did or sold"><input class="qty" type="number" min="0" step="any" value="1" aria-label="Quantity"><input class="price" type="number" min="0" step="0.01" placeholder="0.00" aria-label="Unit price"><button type="button" class="btn ghost" aria-label="Remove line" title="Remove line">&#215;</button>`;
+  d.querySelector('button').onclick=()=>{d.remove();if(!$('.item'))$('#items').append(itemRow());totals();$('#items input').focus()};
+  return d;
+};
+const readItems=()=>$$('.item').map(r=>({el:r,d:r.querySelector('.desc').value.trim(),q:+r.querySelector('.qty').value,p:+r.querySelector('.price').value,raw:r.querySelector('.price').value}));
+function totals(){
+  $('#nTotal').textContent=money(sum([{items:readItems().map(x=>[x.d,x.q,x.p])}]));
+  $('#dueHint').textContent=$('#nDate').value?`Due ${date(iso(day($('#nDate').value)+ +$('#nTerms').value))}`:'';
+}
+function resetNew(){
+  $('#nForm').reset();
+  $('#nCust').innerHTML='<option value="">Choose a customer</option>'+Object.keys(customers).sort().map(c=>`<option>${esc(c)}</option>`).join('')+'<option value="+">Add a new customer</option>';
+  $('#nDate').value=TODAY; $('#newCust').hidden=true; $('#items').replaceChildren(itemRow()); clearErrors(); totals();
+}
+function clearErrors(){$$('#nForm .err').forEach(e=>e.textContent='');$$('#nForm [aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'))}
+function openNew(){$('#new').showModal();$('#nCust').focus()}
+$('#nForm').oninput=()=>{$('#newCust').hidden=$('#nCust').value!=='+';totals()};
+$('#addItem').onclick=()=>{const r=itemRow();$('#items').append(r);r.querySelector('input').focus()};
+$('#discard').onclick=()=>{resetNew();$('#new').close()};
+$('#nForm').onsubmit=e=>{
+  e.preventDefault(); clearErrors();
+  const send=e.submitter?.value!=='draft';
+  let first;
+  const bad=(el,id,msg)=>{el.setAttribute('aria-invalid','true');$(id).textContent=msg;first??=el};
+  const isNew=$('#nCust').value==='+', name=isNew?$('#nName').value.trim():$('#nCust').value, email=isNew?$('#nEmail').value.trim():(customers[name]?.[0]??'');
+  if(!isNew&&!name) bad($('#nCust'),'#eCust','Choose who this invoice is for.');
+  if(isNew&&!name) bad($('#nName'),'#eName','Enter the customer name.');
+  else if(isNew&&Object.keys(customers).some(c=>c.toLowerCase()===name.toLowerCase())) bad($('#nName'),'#eName','That customer already exists. Choose them from the list.');
+  if(isNew&&(send||email)&&!/^\S+@\S+\.\S+$/.test(email)) bad($('#nEmail'),'#eEmail','Enter an email address like name@company.com.');
+  if(!$('#nDate').value) bad($('#nDate'),'#eDate','Pick an issue date.');
+  const rows=readItems(), used=rows.filter(r=>r.d||r.raw);
+  const wrong=used.length?used.find(r=>!r.d||!(r.q>0)||!(r.p>0)):rows[0];
+  if(wrong) bad(wrong.el.querySelector(!wrong.d?'.desc':!(wrong.q>0)?'.qty':'.price'),'#eItems','Each line needs a description, a quantity and a price above zero.');
+  if(first) return first.focus();
+  if(isNew) customers[name]=[email,''];
+  const i=inv(Math.max(...data.map(x=>x.no))+1,name,$('#nDate').value,iso(day($('#nDate').value)+ +$('#nTerms').value),used.map(r=>[r.d,r.q,r.p]),{draft:true});
+  data.push(i);
+  Object.assign(state,{tab:'all',q:'',period:'any'}); $('#q').value=''; $('#period').value='any';
+  resetNew(); $('#new').close(); render();
+  const row=$(`#rows [data-no="${i.no}"]`); row.scrollIntoView({block:'center'}); row.querySelector('.name').focus();
+  if(send) openSend([i.no],'invoice'); else toast(`${num(i)} saved as a draft`);
+};
+
+/* events */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button'), d=t?.dataset;
+  if(t){
+    if('close' in d) return t.closest('dialog').close();
+    if(d.tab){state.tab=d.tab;render();$(`[data-tab="${d.tab}"]`).focus();return}
+    if(d.sort){state.sort=d.sort;return render()}
+    if(d.open) return openPanel(d.open);
+    if(d.remind){$('#panel').close();return openSend([+d.remind],'reminder')}
+    if(d.send){$('#panel').close();return openSend([+d.send],'invoice')}
+    if(d.paid) return markPaid(d.paid);
+    if('reset' in d){state.q='';state.period='any';$('#q').value='';$('#period').value='any';return render()}
+    if('new' in d) return openNew();
+    return;
+  }
+  const row=e.target.closest('#rows .row');
+  if(row&&!e.target.closest('label,.pick')) openPanel(row.dataset.no);
+});
+$('#rows').onchange=e=>{const n=+e.target.dataset.pick;e.target.checked?selected.add(n):selected.delete(n);render();$(`[data-pick="${n}"]`)?.focus()};
+$('#all').onchange=e=>{selected.clear();if(e.target.checked)visible().filter(canRemind).forEach(i=>selected.add(i.no));render()};
+$('#chase').onclick=()=>{chaseable().forEach(i=>selected.add(i.no));render();$('#bulkSend').focus()};
+$('#clearSel').onclick=()=>{selected.clear();render()};
+$('#bulkSend').onclick=()=>openSend(visible().filter(i=>selected.has(i.no)).map(i=>i.no),'reminder');
+$('#q').oninput=e=>{state.q=e.target.value;render()};
+$('#period').onchange=e=>{state.period=e.target.value;render()};
+$('#newBtn').onclick=openNew;
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&!e.target.closest('input,textarea,select,dialog')&&!$('#filters').hidden){e.preventDefault();$('#q').focus()}
+});
+
+$('#q').value=state.q; $('#period').value=state.period;
+resetNew(); render();
+})();
+</script>
+</body>
+</html>
