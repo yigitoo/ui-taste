@@ -1,23 +1,25 @@
 # Recipes
 
-Section-level blueprints. Each lists the register, the stack, the motion budget, and what to avoid. Adapt to the project's base and installed libraries - these are starting points, not templates to paste.
+Section-level blueprints. Marketing sections also follow `marketing.md`; app sections follow `product-ui.md`. Where a recipe and those files disagree, those files win.
+
+Each lists the register, the stack, the motion budget, and what to avoid. Adapt to the project's base and installed libraries - these are starting points, not templates to paste.
 
 ---
 
 ## 1. Landing hero (marketing)
 - **Stack**: shadcn `Button`, Motion Primitives `text-effect` (or Magic UI `text-animate`), Magic UI `safari`/`iphone` mockup with a *real* product screenshot, Magic UI `dot-pattern` masked.
-- **Layout**: left-aligned or centered headline (<= 8 words, `text-balance tracking-tight`), one-sentence subhead (`text-muted-foreground`), primary + secondary CTA, visual below or right.
+- **Layout**: the hero contract in `marketing.md` section 3; `text-balance tracking-tight` headline, visual below or right.
 - **Motion**: headline fades in per word once (~600 ms total), subhead/CTAs follow at +100 ms, visual rises 16 px with opacity. Nothing loops except, optionally, one slow ambient pattern.
-- **Hero effect slot (pick one)**: mockup with `border-beam` · `globe` · React Bits background (`Silk`/`Aurora`, lazy-loaded, muted to brand colors).
+- **Hero effect slot (optional, one)**: a real product interaction first; otherwise one React Bits background, lazy-loaded and muted to brand colors.
 - **Avoid**: gradient text + glow + particles + typing animation together.
 
 ## 2. Logo rail / social proof
-- Magic UI `marquee` with `pauseOnHover`, grayscale logos at ~60% opacity -> full on hover, fade edges with a gradient mask. Linear easing, 30-60 s per loop. Static row under reduced motion.
+- A static row for up to 6 logos. For more, one Magic UI `marquee` with `pauseOnHover`, grayscale logos at ~60% opacity -> full on hover, fade edges with a gradient mask. Linear easing, 30-60 s per loop. Static row under reduced motion.
 
 ## 3. Feature bento
 - Magic UI `bento-grid` (or plain CSS grid) with 4-6 cells of varied spans; each cell = title + one sentence + a *live* or realistic UI fragment.
 - At most one cell with motion (`animated-beam` integration diagram, `animated-list` notifications, or Motion Primitives `animated-number`).
-- Hover: border color + tiny lift via shadow change; no scale.
+- Hover styles only on cells that are links: border color, no scale.
 
 ## 4. Pricing
 - shadcn `Card`s (3 tiers, middle highlighted by border/`Badge`, not by size), `ToggleGroup` monthly/yearly with Motion Primitives `animated-background` pill, prices with `sliding-number`/`animated-number` + `tabular-nums`.
@@ -25,7 +27,7 @@ Section-level blueprints. Each lists the register, the stack, the motion budget,
 - **Avoid**: three different colors for three tiers, strike-through fake discounts.
 
 ## 5. Dashboard (tool register)
-- shadcn `Sidebar` + `Card` stats + `Chart` + data `Table`; `Skeleton` with final layout while loading; `Empty` for no data.
+- Decide the 1-3 numbers someone acts on before adding stat cards; the work list usually comes first. shadcn `Sidebar` + `Chart` + data `Table`; `Skeleton` with final layout while loading; `Empty` for no data.
 - **Motion**: none on load except skeleton -> content cross-fade (150 ms). Numbers update with a quick ticker. Row add/remove via AutoAnimate. Sidebar collapse uses the component's built-in transition.
 - **Avoid**: L5 effects, staggered card entrances on every navigation, WebGL.
 

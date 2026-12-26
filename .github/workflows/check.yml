@@ -18,6 +18,9 @@ jobs:
           bash -n skills/ui-taste/scripts/fetch-sources.sh
           node --check skills/ui-taste/scripts/detect-stack.mjs
           node --check skills/ui-taste/scripts/setup-registries.mjs
+          node --check skills/ui-taste/scripts/slop-scan.mjs
+      - name: Tests
+        run: node --test tests/*.test.mjs
       - name: Internal links
         run: |
           fail=0

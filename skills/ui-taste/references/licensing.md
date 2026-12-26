@@ -19,6 +19,15 @@ Not legal advice - read each LICENSE file for your situation. Checked against th
 | Vaul | MIT | Yes | Yes |
 | cmdk | MIT | Yes | Yes |
 
+## Guidance sources
+
+| Source | License | Used in |
+|---|---|---|
+| taste-skill (Leonxlnx) | MIT | `marketing.md`, `redesign.md`, parts of `anti-slop.md` |
+| gstack design skills (Garry Tan) | MIT | parts of `anti-slop.md` |
+| emilkowalski/skills | MIT | `skill-flow.md`, `polish-cheatsheet.md`, parts of `libraries/sonner.md` |
+| deslop-ui (gwevans/skills) | MIT | `product-ui.md`, parts of `anti-slop.md` |
+
 ## Practical rules
 - Building a SaaS, client site, or internal tool: everything above is fine.
 - Building a **template, theme, starter kit or UI kit that you sell**: exclude React Bits and Animate UI components (or get permission/Pro licenses), and keep attribution for MIT libraries.

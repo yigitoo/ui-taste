@@ -1,0 +1,9 @@
+:root {
+  --primary: oklch(0.53 0.19 258);
+  --background: oklch(0.99 0.002 260);
+  --shadow-md: 0 1px 2px oklch(0 0 0 / 0.06), 0 4px 12px oklch(0 0 0 / 0.06);
+}
+.card {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.05);
+  background: linear-gradient(180deg, #ffffff, #f8fafc);
+}

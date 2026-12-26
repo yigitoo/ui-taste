@@ -1,6 +1,37 @@
 # Decision matrix
 
-How to pick between the 13 libraries. Start at the top of each table and stop at the first row that fits.
+How to pick between the 13 libraries - and, before that, the visual direction. Start at the top of each table and stop at the first row that fits.
+
+## 0. Visual direction (pick before any library)
+
+Libraries do not decide how a product looks; the direction does. Pick one per surface from `design-system.md` section 9 and write the design brief (SKILL.md section 6).
+
+| Signal | Direction | Allowed L5 | Not |
+|---|---|---|---|
+| Daily-use app, data, tables, admin | **A Tool / Utility** | Animate UI (subtle), Motion Primitives `animated-number`, `transition-panel` | Magic UI marketing effects, React Bits, glass, gradients |
+| Docs, blog, long-form, changelog | **B Editorial** | Almost none; Motion Primitives `text-effect` once at most | Scroll-fade on paragraphs, shader backgrounds |
+| Consumer app, onboarding, lifestyle | **C Warm Consumer** | Animate UI, Motion Primitives, one Magic UI moment (success, marquee of real logos) | Neon glow, dev-tool mono everywhere |
+| Developer tool, API, infra, OSS site | **D Technical / Dev** | Magic UI `dot-pattern`/`grid-pattern` once, terminal/typing demo once | Purple gradients, 3D blobs, sparkles |
+| "Make it professional" with no other context | **A** for app, **A or D** for marketing | One hero effect at most | Anything in `anti-slop.md` |
+
+The project's existing design system beats this table.
+
+### When an official system is the answer
+
+If the product lives inside one of these ecosystems, install the official package instead of imitating it, and do not mix it with shadcn.
+
+| Product | Package |
+|---|---|
+| Microsoft 365 / enterprise Windows-adjacent | `@fluentui/react-components` |
+| IBM ecosystem, dense enterprise analytics | `@carbon/react` |
+| Shopify admin app | Polaris web components |
+| Atlassian Marketplace app | `@atlaskit/*` |
+| GitHub-adjacent tool | `@primer/react` |
+| UK public service | `govuk-frontend` |
+| US federal service | `@uswds/uswds` |
+| Material product | `@mui/material` in React; `@material/web` is in maintenance mode |
+
+Check the current docs before installing. Glass, bento, brutalism and "liquid glass" on the web are styles, not systems: there is no official package, so build them in CSS and do not claim otherwise.
 
 ## 1. Primitive base (pick once per project, never mix)
 

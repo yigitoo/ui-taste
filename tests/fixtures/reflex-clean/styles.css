@@ -1,0 +1,4 @@
+.hero { min-height: 100vh;
+  min-height: 100dvh; }
+th { text-transform: uppercase; }
+.rule { border-left: 2px solid var(--border); }

@@ -16,6 +16,7 @@ jobs:
           head -1 skills/ui-taste/SKILL.md | grep -q '^---$'
           grep -q '^name: ui-taste$' skills/ui-taste/SKILL.md
           node skills/ui-taste/scripts/detect-stack.mjs . --json > /dev/null || true
+          node --check skills/ui-taste/scripts/slop-scan.mjs
           bash -n skills/ui-taste/scripts/fetch-sources.sh
           bash -n install.sh
       - name: Package
